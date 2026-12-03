@@ -1,0 +1,125 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 960 340"
+  role="img"
+  aria-labelledby="title description"
+>
+  <title id="title">Whirligig records and replays application behavior</title>
+  <desc id="description">
+    Configured requests are recorded against the known-good app, replayed
+    against the upgraded app, and compared to produce a clear gate result.
+  </desc>
+  <defs>
+    <marker
+      id="arrow"
+      markerWidth="8"
+      markerHeight="8"
+      refX="6"
+      refY="4"
+      orient="auto"
+    >
+      <path
+        d="M1 1 6 4 1 7"
+        fill="none"
+        stroke="#6b6458"
+        stroke-width="1.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </marker>
+  </defs>
+  <rect width="960" height="340" fill="#f4eddc" />
+  <g fill="none" stroke="#aaa08e" stroke-width="1">
+    <rect x="32.5" y="44.5" width="205" height="76" />
+    <rect x="282.5" y="44.5" width="205" height="76" />
+    <rect x="532.5" y="44.5" width="205" height="76" />
+    <rect x="32.5" y="213.5" width="205" height="76" />
+    <rect x="282.5" y="213.5" width="205" height="76" />
+    <rect x="532.5" y="213.5" width="205" height="76" />
+  </g>
+  <g fill="none" stroke="#6b6458" stroke-width="1.4" marker-end="url(#arrow)">
+    <path d="M238 82h38" />
+    <path d="M488 82h38" />
+    <path d="M384 121v86" />
+    <path d="M238 251h38" />
+    <path d="M635 121v86" />
+    <path d="M488 251h38" />
+    <path d="M738 251h38" />
+  </g>
+  <g
+    fill="#6b6458"
+    font-family="ui-monospace, monospace"
+    font-size="11"
+    letter-spacing="1.2"
+  >
+    <text x="48" y="68">BASELINE</text>
+    <text x="298" y="68">RECORD</text>
+    <text x="548" y="68">SNAPSHOT</text>
+    <text x="48" y="237">CANDIDATE</text>
+    <text x="298" y="237">REPLAY</text>
+    <text x="548" y="237">COMPARE</text>
+  </g>
+  <g
+    fill="#2b2723"
+    font-family="ui-sans-serif, system-ui, sans-serif"
+    font-size="16"
+  >
+    <text x="48" y="98">known-good checkout</text>
+    <text x="298" y="98">configured requests</text>
+    <text x="548" y="98">baseline.json</text>
+    <text x="48" y="267">upgraded checkout</text>
+    <text x="298" y="267">same requests</text>
+    <text x="548" y="267">status · headers · JSON</text>
+  </g>
+  <g>
+    <rect
+      x="782.5"
+      y="178.5"
+      width="145"
+      height="145"
+      fill="none"
+      stroke="#a8482c"
+      stroke-width="1.5"
+    />
+    <text
+      x="799"
+      y="202"
+      fill="#a8482c"
+      font-family="ui-monospace, monospace"
+      font-size="11"
+      letter-spacing="1.2"
+    >
+      CI GATE
+    </text>
+    <text
+      x="799"
+      y="234"
+      fill="#2b2723"
+      font-family="ui-monospace, monospace"
+      font-size="13"
+    >
+      0 match
+    </text>
+    <text
+      x="799"
+      y="260"
+      fill="#2b2723"
+      font-family="ui-monospace, monospace"
+      font-size="13"
+    >
+      1 changed
+    </text>
+    <text
+      x="799"
+      y="286"
+      fill="#2b2723"
+      font-family="ui-monospace, monospace"
+      font-size="13"
+    >
+      2 setup error
+    </text>
+  </g>
+  <g fill="#a8482c">
+    <circle cx="384" cy="164" r="3" />
+  </g>
+</svg>
