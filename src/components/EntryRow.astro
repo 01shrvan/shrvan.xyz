@@ -29,36 +29,36 @@ const {
   style={`animation-delay:${90 + index * 45}ms`}
   class="anim-lift group -mx-2 block px-2 py-3 transition-colors duration-200 hover:bg-surface"
 >
-  <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-    {stamp && <span class="data shrink-0 text-ink-soft sm:w-rail">{stamp}</span>}
+  <div class="sm:grid sm:grid-cols-[var(--spacing-rail)_minmax(0,1fr)] sm:gap-x-4">
+    {stamp && <span class="data text-ink-soft">{stamp}</span>}
 
-    <span
-      class="min-w-0 font-medium transition-colors duration-200 group-hover:text-filament"
-    >
-      {title}
-    </span>
+    <div class="flex min-w-0 items-baseline gap-x-4">
+      <span class="min-w-0 font-medium transition-colors duration-200 group-hover:text-filament">
+        {title}
+      </span>
 
-    <span class="leader hidden sm:block"></span>
+      <span class="leader hidden sm:block"></span>
 
-    {meta && <span class="data shrink-0 text-ink-soft">{meta}</span>}
+      {meta && <span class="data shrink-0 text-ink-soft">{meta}</span>}
 
-    <svg
-      class="hidden size-3.5 shrink-0 translate-y-0.5 text-ink-soft opacity-0 transition-all duration-200 ease-out-quint group-hover:translate-x-0.5 group-hover:opacity-100 sm:block"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M7 17 17 7M8 7h9v9"></path>
-    </svg>
+      <svg
+        class="hidden size-3.5 shrink-0 translate-y-0.5 text-ink-soft opacity-0 transition-all duration-200 ease-out-quint group-hover:translate-x-0.5 group-hover:opacity-100 sm:block"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M7 17 17 7M8 7h9v9"></path>
+      </svg>
+    </div>
   </div>
 
   {
     description && (
-      <p class="mt-1 text-step--1 leading-relaxed text-ink-soft sm:ml-rail-offset">
+      <p class="mt-1 text-step--1 leading-relaxed text-ink-soft sm:col-start-2">
         {description}
       </p>
     )
@@ -66,7 +66,7 @@ const {
 
   {
     stack.length > 0 && (
-      <p class="data mt-2 flex flex-wrap gap-x-2 gap-y-1 text-ink-soft/80 sm:ml-rail-offset">
+      <p class="data mt-2 flex flex-wrap gap-x-2 gap-y-1 text-ink-soft/80 sm:col-start-2">
         {stack.map((tool) => (
           <span class="border px-1.5 py-0.5">{tool}</span>
         ))}
