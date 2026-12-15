@@ -1,13 +1,18 @@
 ---
 import Base from "@/layouts/Base.astro";
 import Shell from "@/components/Shell.astro";
+import Sticker from "@/components/Sticker.astro";
 ---
 
 <Base title="not found" description="that page does not exist.">
   <Shell>
     <section class="px-gutter pt-12">
       <p class="data uppercase text-ink-soft">404</p>
-      <h1 class="display mt-2 text-display-sm">nothing here</h1>
+      <div class="mt-2 flex items-center gap-3">
+        <h1 class="display text-display-sm">nothing here</h1>
+        <Sticker id="question-mark" tone="rose" size={36} rotate={8} />
+        <Sticker id="exclamation-mark" tone="gold" size={32} rotate={-10} />
+      </div>
       <p class="mt-2 max-w-measure text-ink-soft">
         that page either moved or never existed. the work is still where you
         left it.

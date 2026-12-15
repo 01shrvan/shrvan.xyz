@@ -6,6 +6,7 @@ import Shell from "@/components/Shell.astro";
 import RuledHeading from "@/components/RuledHeading.astro";
 import SpecTable from "@/components/SpecTable.astro";
 import VerifyBlock from "@/components/VerifyBlock.astro";
+import Sticker from "@/components/Sticker.astro";
 
 export const getStaticPaths = (async () => {
   const works = await getCollection("works");
@@ -66,7 +67,10 @@ const links = candidates.filter(
         &larr; all works
       </a>
 
-      <h1 class="display anim-lift mt-6 text-display-sm">{title}</h1>
+      <div class="mt-6 flex items-center gap-3">
+        <h1 class="display anim-lift text-display-sm">{title}</h1>
+        <Sticker id="loop-ribbon" tone="sky" size={34} rotate={-6} />
+      </div>
 
       <p
         class="data anim-lift mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 lowercase text-ink-soft [animation-delay:120ms]"
@@ -94,7 +98,7 @@ const links = candidates.filter(
     {
       verify.length > 0 && (
         <section class="px-gutter pt-12">
-          <RuledHeading>verify it yourself</RuledHeading>
+          <RuledHeading sticker="curly-arrow" tone="filament">verify it yourself</RuledHeading>
           <div class="mt-4 max-w-measure">
             <VerifyBlock items={verify} />
           </div>
@@ -121,7 +125,7 @@ const links = candidates.filter(
     {
       counter && (
         <section class="px-gutter pt-12">
-          <RuledHeading>where it loses</RuledHeading>
+          <RuledHeading sticker="anger-mark" tone="filament">where it loses</RuledHeading>
           <div class="mt-4 max-w-measure border-y border-dashed py-4">
             <p>{counter.claim}</p>
             <p class="mt-2 text-step--1 leading-relaxed text-ink-soft">
@@ -135,7 +139,7 @@ const links = candidates.filter(
     {
       hasBody && (
         <section class="px-gutter pt-12">
-          <RuledHeading>notes</RuledHeading>
+          <RuledHeading sticker="vertical-zigzag" tone="sky">notes</RuledHeading>
           <div class="prose prose-sm mt-5 w-full max-w-measure prose-headings:mt-8 prose-headings:mb-2 prose-headings:font-medium prose-headings:tracking-tight">
             <Content />
           </div>

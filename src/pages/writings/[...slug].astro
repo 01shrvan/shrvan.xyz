@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import Base from "@/layouts/Base.astro";
 import Shell from "@/components/Shell.astro";
+import Sticker from "@/components/Sticker.astro";
 
 export const getStaticPaths = (async () => {
   const posts = await getCollection("writings");
@@ -35,9 +36,12 @@ const dateFmt = new Intl.DateTimeFormat("en-US", {
         &larr; all writing
       </a>
 
-      <h1 class="display anim-lift mt-6 max-w-[26ch] text-display-sm">
-        {post.data.title}
-      </h1>
+      <div class="mt-6 flex items-start gap-3">
+        <h1 class="display anim-lift max-w-[26ch] text-display-sm">
+          {post.data.title}
+        </h1>
+        <Sticker id="exclamation-mark" tone="rose" size={34} rotate={-8} class="mt-2 shrink-0" />
+      </div>
 
       <p
         class="data anim-lift mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 lowercase text-ink-soft [animation-delay:200ms]"
@@ -50,7 +54,10 @@ const dateFmt = new Intl.DateTimeFormat("en-US", {
       </p>
 
       <aside class="anim-lift mt-9 w-full max-w-measure border p-4 [animation-delay:280ms]">
-        <p class="data lowercase text-ink-soft">in short</p>
+        <p class="data flex items-center gap-2 lowercase text-ink-soft">
+          in short
+          <Sticker id="question-mark" tone="gold" size={22} rotate={8} />
+        </p>
         <p class="mt-2">{post.data.tldr}</p>
       </aside>
 

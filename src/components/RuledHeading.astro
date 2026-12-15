@@ -1,11 +1,15 @@
 ---
+import Sticker from "@/components/Sticker.astro";
+
 interface Props {
   count?: number;
   href?: string;
   linkLabel?: string;
+  sticker?: string;
+  tone?: "filament" | "moss" | "sky" | "rose" | "gold";
 }
 
-const { count, href, linkLabel = "All" } = Astro.props;
+const { count, href, linkLabel = "All", sticker, tone = "filament" } = Astro.props;
 ---
 
 <div class="flex items-center gap-3">
@@ -19,6 +23,7 @@ const { count, href, linkLabel = "All" } = Astro.props;
       )
     }
   </h2>
+  {sticker && <Sticker id={sticker} tone={tone} size={28} rotate={-6} />}
   <span class="anim-rule h-px flex-1 bg-rule"></span>
   {
     href && (
