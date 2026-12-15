@@ -1,168 +1,712 @@
 ---
 import { getCollection } from "astro:content";
+import * as si from "simple-icons";
 import Base from "@/layouts/Base.astro";
-import Shell from "@/components/Shell.astro";
-import RuledHeading from "@/components/RuledHeading.astro";
+import SiteNav from "@/components/SiteNav.astro";
 import EntryRow from "@/components/EntryRow.astro";
-import SpecTable from "@/components/SpecTable.astro";
 import StackList from "@/components/StackList.astro";
-import NowPlaying from "@/components/NowPlaying.astro";
-import Quote from "@/components/Quote.astro";
-import Figure from "@/components/Figure.tsx";
-import { SITE, EXPERIENCE } from "@/lib/site";
+import Sticker from "@/components/Sticker.astro";
+import { SITE, SOCIALS, NAV, EXPERIENCE } from "@/lib/site";
+import { projectGlyph, projectShader, projectTone } from "@/lib/projectIcons";
+import SiteFooter from "@/components/SiteFooter.astro";
+import DitherBand from "@/components/DitherBand";
+import {
+    scallopedWaveDef,
+    splashDropsDef,
+    dottedTrailDef,
+    wavyUnderlineDef,
+    toSvgString,
+} from "trazo-stickers/svg";
 
 const works = (await getCollection("works")).sort(
-  (a, b) => a.data.order - b.data.order,
+    (a, b) => a.data.order - b.data.order,
 );
 
 const writings = (await getCollection("writings"))
-  .filter((p) => !p.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+    .filter((p) => !p.data.draft)
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const workItems = works.slice(0, 5);
+const noteItems = writings.slice(0, 3);
+
+const hasDetail = (w: (typeof works)[number]) =>
+    Boolean(w.body?.trim()) ||
+    w.data.verify.length > 0 ||
+    w.data.numbers.length > 0 ||
+    Boolean(w.data.counter);
+
+const workHref = (w: (typeof works)[number]) =>
+    hasDetail(w) ? `/works/${w.id}` : w.data.href;
 
 const monthYear = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  year: "numeric",
+    month: "short",
+    year: "numeric",
 });
-const stamp = (d: Date) => monthYear.format(d).toLowerCase();
-const hasDetail = (w: { body?: string; data: { verify: unknown[]; numbers: unknown[]; counter?: unknown } }) =>
-  Boolean(w.body?.trim()) ||
-  w.data.verify.length > 0 ||
-  w.data.numbers.length > 0 ||
-  Boolean(w.data.counter);
+const noteDate = new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+});
+const stampMonth = (d: Date) => monthYear.format(d).toLowerCase();
+const stampNote = (d: Date) => noteDate.format(d).toLowerCase();
+
+const splitTitle = (title: string) => {
+    const [main, ...rest] = title.split("|");
+    return { main: main.trim(), sub: rest.join("|").trim() };
+};
+
+const blurbs: Record<string, string> = {
+    weft: "an http/2 server in rust. zero deps, 146/146 on h2spec.",
+    parchi: "medical records organiser for the paper folder. waitlist only.",
+    whirligig: "a replay gate that makes dependency upgrades prove themselves.",
+    "align-network": "thought-based matchmaking for gen z and niche creators.",
+    packdaddy: "find unused, outdated and heavy packages in one command.",
+    bagdaddy: "a freelance tracker built around: track work, get paid.",
+    gitwise: "one place to see what is actually happening across your repos.",
+    journally:
+        "a lightweight space to brain-dump your day. type, save, bounce.",
+};
+
+const tags: Record<string, string> = {
+    weft: "146/146",
+    parchi: "in build",
+};
+
+const writeGlyphs = ["speech-bubble", "open-book", "sleepy-fox"];
+const expGlyphs = ["mechanical-keyboard", "crt-monitor"];
+
+const underlines = [
+    toSvgString(wavyUnderlineDef, { size: 120, color: "currentColor" }),
+    toSvgString(scallopedWaveDef, { size: 120, color: "currentColor" }),
+    toSvgString(splashDropsDef, { size: 120, color: "currentColor" }),
+    toSvgString(dottedTrailDef, {
+        size: 120,
+        color: "currentColor",
+        rotate: 38,
+    }),
+];
+
+const LINKEDIN_PATH =
+    "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z";
+
+const githubPath =
+    (si as Record<string, { path?: string }>).siGithub?.path ?? "";
+const xPath = (si as Record<string, { path?: string }>).siX?.path ?? "";
+
+const socials = [
+    {
+        label: "github",
+        href: SOCIALS[0].href,
+        path: githubPath,
+        name: "GitHub",
+        handle: "@01shrvan",
+        bio: "code, experiments and things i broke while learning",
+        meta: "public repos · 8 projects",
+    },
+    {
+        label: "linkedin",
+        href: SOCIALS[1].href,
+        path: LINKEDIN_PATH,
+        name: "Shrvan Benke",
+        handle: "full-stack engineer",
+        bio: "mumbai based. next.js, typescript and interfaces that feel obvious",
+        meta: "open to work",
+    },
+    {
+        label: "x",
+        href: SOCIALS[2].href,
+        path: xPath,
+        name: "X",
+        handle: "@01shrvan",
+        bio: "short notes on shipping and breaking things",
+        meta: "follow along",
+    },
+];
 ---
 
 <Base image="/og/home.jpg">
-  <Shell>
-    <section class="px-gutter pt-12">
-      <div class="flex items-start justify-between gap-6">
-        <div class="anim-lift min-w-0">
-          <h1 class="display text-display">
-            shrvan benke{" "}
-            <span class="font-normal text-ink-soft">({SITE.aka})</span>
-          </h1>
-          <p class="mt-1 text-step-0 text-ink-soft">
-            full-stack engineer from mumbai, mostly living on the frontend
-          </p>
+    <SiteNav />
+
+    <div class="hero-band">
+        <div class="hero-ascii" aria-hidden="true">
+            <DitherBand client:visible />
         </div>
+    </div>
 
-        <div class="hidden sm:block">
-          <Figure client:visible discordId={SITE.discordId} />
-        </div>
-      </div>
+    <div class="mx-auto w-full max-w-sheet">
+        <main id="main" class="relative z-10 px-gutter pb-6 pt-4 sm:-mt-44">
+            <header class="relative">
+                <h1 class="flex flex-wrap items-end gap-x-3 gap-y-1">
+                    <span class="serif-accent pt-5 text-[clamp(2rem,1.55rem+3.2vw,3.4rem)] leading-[1.05]">
+                        <span class="relative inline-block">
+                            s
+                            <Sticker
+                                id="crown-rays"
+                                tone="rose"
+                                size={28}
+                                rotate={-30}
+                                class="absolute -top-0 -left-2 max-lg:-top-1 max-sm:scale-[0.75]"
+                            />
+                        </span>
+                        hrvan benke
+                    </span>
+                    <span class="data self-end pb-2 text-ink-dim max-sm:basis-full max-sm:pb-0">
+                        /shruh-vun · ben-kay/
+                    </span>
+                </h1>
 
-      <div class="anim-lift mt-7 max-w-measure space-y-3.5 [animation-delay:120ms]">
-        <p>
-          currently freelancing; prev. ayritech, dreamskrin. my day to day is
-          next.js and typescript, but im way more obsessive about how a thing
-          feels than how clever the backend is
-        </p>
-        <p>
-          i like building products end to end, the schema and the screen both.
-          most of whats below started as something i wanted to exist and
-          couldnt find, so i built it myself
-        </p>
-        <p>
-          reach me at{" "}
-          <a href={`mailto:${SITE.email}`} class="link">{SITE.email}</a>
-        </p>
-      </div>
-    </section>
+                <p class="mt-3">
+                    <span
+                        class="role-fade text-step--1 text-ink-soft"
+                        data-rotator
+                    >
+                        full-stack engineer
+                    </span>
+                </p>
 
-    <section class="px-gutter pt-12">
-      <RuledHeading>currently</RuledHeading>
-      <div class="mt-4">
-        <SpecTable
-          rows={[
-            {
-              label: "status",
-              value: "open to freelance, contract and full-time",
-              live: true,
-            },
-            {
-              label: "based",
-              value: "mumbai, india (utc+5:30)",
-              clock: true,
-            },
-            { label: "focus", value: SITE.focus },
-          ]}
-        >
-          <NowPlaying />
-        </SpecTable>
-      </div>
-    </section>
+                <p class="mt-5 max-w-measure leading-relaxed">
+                    {
+                        "i'm a full-stack engineer in mumbai, mostly on the frontend. currently building "
+                    }
+                    <a
+                        class="bio-link"
+                        href="/works/parchi"
+                        data-swaplink="parchi"
+                    >
+                        <span>parchi</span>
+                        <span class="bio-underline" set:html={underlines[0]} />
+                    </a>{" "}
+                    <span class="swap-wrap">
+                        <span class="swap-sizer" aria-hidden="true">
+                            a medical records organiser for indian families
+                        </span>
+                        <span
+                            data-swap="parchi"
+                            data-hover="a medical records organiser for indian families"
+                        >
+                            in build rn
+                        </span>
+                    </span>
+                    {". previously at "}
+                    <a class="bio-link" href="#experience">
+                        <span>ayritech</span>
+                        <span class="bio-underline" set:html={underlines[1]} />
+                    </a>
+                    {" and "}
+                    <a class="bio-link" href="#experience">
+                        <span>dreamskrin</span>
+                        <span class="bio-underline" set:html={underlines[2]} />
+                    </a>
+                    {
+                        ". lowkey i care about the last 10%: the motion, the empty states, the copy on the button."
+                    }
+                </p>
+                <p class="mt-4 max-w-measure leading-relaxed text-ink-soft">
+                    {"btw i love shipping "}
+                    <a class="bio-link" href="/works/weft" data-swaplink="weft">
+                        <span>weft</span>
+                        <span class="bio-underline" set:html={underlines[3]} />
+                    </a>{" "}
+                    <span class="swap-wrap">
+                        <span class="swap-sizer" aria-hidden="true">
+                            146/146 on h2spec, still slower than node
+                        </span>
+                        <span
+                            data-swap="weft"
+                            data-hover="146/146 on h2spec, still slower than node"
+                        >
+                            from raw tcp sockets, zero deps
+                        </span>
+                    </span>
+                    {" and "}
+                    <a
+                        class="bio-link"
+                        href="/works/packdaddy"
+                        data-swaplink="packdaddy"
+                    >
+                        <span>packdaddy</span>
+                        <span class="bio-underline" set:html={underlines[0]} />
+                    </a>{" "}
+                    <span class="swap-wrap">
+                        <span class="swap-sizer" aria-hidden="true">
+                            unused, outdated, vulnerable and heavy, in one
+                            command
+                        </span>
+                        <span
+                            data-swap="packdaddy"
+                            data-hover="unused, outdated, vulnerable and heavy, in one command"
+                        >
+                            that finds the packages you should delete
+                        </span>
+                    </span>
+                    {". say hello by "}
+                    <a class="bio-link" href={`mailto:${SITE.email}`}>
+                        <span>mail</span>
+                        <span class="bio-underline" set:html={underlines[1]} />
+                    </a>
+                    {". open to freelance, contract and full-time work."}
+                </p>
 
-    <section class="px-gutter pt-12">
-      <RuledHeading count={EXPERIENCE.length}>experience</RuledHeading>
-      <div class="mt-2">
-        {
-          EXPERIENCE.map((job, i) => (
-            <div
-              style={`animation-delay:${90 + i * 45}ms`}
-              class="anim-lift py-3"
+                <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-2">
+                        {socials.map(({ label, href, path }) => (
+                            <a
+                                href={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={label}
+                                class="grid size-8 place-items-center text-ink-soft transition-all duration-200 hover:text-filament active:scale-95"
+                            >
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="currentColor"
+                                    class="size-4"
+                                    aria-hidden="true"
+                                >
+                                    <path d={path} />
+                                </svg>
+                            </a>
+                        ))}
+                        <a
+                            href={`mailto:${SITE.email}`}
+                            aria-label="email"
+                            class="grid size-8 place-items-center text-ink-soft transition-all duration-200 hover:text-filament active:scale-95"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="size-4"
+                                aria-hidden="true"
+                            >
+                                <rect
+                                    x="3"
+                                    y="5.5"
+                                    width="18"
+                                    height="13"
+                                    rx="2"
+                                ></rect>
+                                <path d="m4 7.5 8 5.5 8-5.5"></path>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <a
+                            href={`mailto:${SITE.email}`}
+                            class="link text-step--1"
+                        >
+                            {SITE.email}
+                        </a>
+                        <Sticker
+                            id="curly-arrow"
+                            tone="filament"
+                            size={30}
+                            rotate={-14}
+                            class="-ml-1 hidden shrink-0 -translate-y-1 sm:inline-block"
+                        />
+                        <button
+                            type="button"
+                            data-copy={SITE.email}
+                            class="data h-7 border border-rule-strong px-2.5 lowercase text-ink-soft transition-all duration-200 hover:border-filament hover:text-filament active:scale-95"
+                        >
+                            <span data-copy-label>copy</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <section class="mt-16" aria-labelledby="work-title">
+                <div class="flex items-center gap-3">
+                    <h2 id="work-title" class="shrink-0 font-medium">
+                        selected work
+                        <sup class="ml-1 text-[0.68em] font-normal tabular-nums text-ink-soft">
+                            {works.length}
+                        </sup>
+                    </h2>
+                    <Sticker
+                        id="loop-ribbon"
+                        tone="sky"
+                        size={32}
+                        rotate={-12}
+                        class="-translate-y-1"
+                    />
+                    <span class="anim-rule h-px flex-1 bg-rule"></span>
+                    <a
+                        href="/works"
+                        class="shrink-0 text-step--1 text-ink-soft transition-colors duration-200 hover:text-filament active:scale-95"
+                    >
+                        all
+                    </a>
+                </div>
+
+                <div class="entry-list mt-4">
+                    {workItems.map((w, i) => {
+                        const internal = hasDetail(w);
+                        return (
+                            <EntryRow
+                                title={w.data.title}
+                                href={workHref(w)}
+                                stamp={stampMonth(w.data.date)}
+                                meta={tags[w.id]}
+                                description={blurbs[w.id] ?? w.data.description}
+                                external={!internal}
+                                index={i}
+                                glyph={projectGlyph(w.id)}
+                            />
+                        );
+                    })}
+                </div>
+
+                <a href="/works" class="view-all">
+                    view all work
+                </a>
+            </section>
+
+            <section class="mt-14" aria-labelledby="writing-title">
+                <div class="flex items-center gap-3">
+                    <h2 id="writing-title" class="shrink-0 font-medium">
+                        writing
+                        <sup class="ml-1 text-[0.68em] font-normal tabular-nums text-ink-soft">
+                            {writings.length}
+                        </sup>
+                    </h2>
+                    <Sticker
+                        id="question-mark"
+                        tone="rose"
+                        size={30}
+                        rotate={14}
+                        class="translate-y-0.5"
+                    />
+                    <span class="anim-rule h-px flex-1 bg-rule"></span>
+                    <a
+                        href="/writings"
+                        class="shrink-0 text-step--1 text-ink-soft transition-colors duration-200 hover:text-filament active:scale-95"
+                    >
+                        all
+                    </a>
+                </div>
+
+                <div class="entry-list mt-4">
+                    {noteItems.map((post, i) => {
+                        const title = splitTitle(post.data.title);
+                        return (
+                            <EntryRow
+                                title={title.main}
+                                href={`/writings/${post.id}`}
+                                stamp={stampNote(post.data.date)}
+                                description={title.sub || post.data.tldr}
+                                index={i}
+                                glyph={writeGlyphs[i % writeGlyphs.length]}
+                            />
+                        );
+                    })}
+                </div>
+
+                <a href="/writings" class="view-all">
+                    view all writing
+                </a>
+            </section>
+
+            <section
+                id="experience"
+                class="mt-14 scroll-mt-28"
+                aria-labelledby="experience-title"
             >
-              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <span class="data shrink-0 text-ink-soft sm:w-rail">{job.stamp}</span>
-                <span class="font-medium">{job.role}</span>
-                <span class="leader hidden sm:block" />
-                <span class="data shrink-0 text-ink-soft">
-                  {job.period} &middot; {job.company} &middot; {job.place}
-                </span>
-              </div>
-              <p class="mt-1 text-step--1 leading-relaxed text-ink-soft sm:ml-rail-offset">
-                {job.note}
-              </p>
-            </div>
-          ))
-        }
-      </div>
-    </section>
+                <div class="flex items-center gap-3">
+                    <h2 id="experience-title" class="shrink-0 font-medium">
+                        experience
+                    </h2>
+                    <Sticker
+                        id="zigzag-scribble"
+                        tone="moss"
+                        size={36}
+                        rotate={-10}
+                        class="-translate-y-0.5"
+                    />
+                    <span class="anim-rule h-px flex-1 bg-rule"></span>
+                </div>
 
-    <section class="px-gutter pt-12">
-      <RuledHeading href="/works" linkLabel="all">works</RuledHeading>
-      <div class="mt-2">
-        {
-          works.slice(0, 4).map((entry, i) => (
-            <EntryRow
-              title={entry.data.title}
-              href={hasDetail(entry) ? `/works/${entry.id}` : entry.data.href}
-              stamp={String(entry.data.date.getFullYear())}
-              meta={entry.data.role}
-              description={entry.data.description}
-              stack={entry.data.stack}
-              external={!hasDetail(entry)}
-              index={i}
-            />
-          ))
-        }
-      </div>
-    </section>
+                <div class="entry-list mt-4">
+                    {EXPERIENCE.map((job, i) => (
+                        <div class="group relative -mx-2 border-b border-rule px-2 py-3.5 transition-colors duration-200 hover:bg-surface">
+                            <div class="relative flex items-start gap-3 sm:gap-4">
+                                <span class="exp-tile" aria-hidden="true">
+                                    <Sticker
+                                        id={expGlyphs[i % expGlyphs.length]}
+                                        size={30}
+                                    />
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                                        <span class="font-medium transition-colors duration-200 group-hover:text-filament">
+                                            {job.role}
+                                        </span>
+                                        <span class="data border border-rule px-1.5 py-0.5 text-ink-soft">
+                                            {job.company}
+                                        </span>
+                                    </div>
+                                    <p class="mt-1 text-step--1 leading-relaxed text-ink-soft">
+                                        {job.note}
+                                    </p>
+                                </div>
+                                <span class="data shrink-0 pt-1 text-ink-dim opacity-60 transition-opacity duration-200 group-hover:opacity-100">
+                                    {job.period} · {job.stamp}
+                                </span>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </section>
 
-    <section class="px-gutter pt-12">
-      <RuledHeading href="/writings" linkLabel="all">writings</RuledHeading>
-      <div class="mt-2">
-        {
-          writings.slice(0, 3).map((post, i) => (
-            <EntryRow
-              title={post.data.title}
-              href={`/writings/${post.id}`}
-              stamp={stamp(post.data.date)}
-              description={post.data.tldr}
-              index={i}
-            />
-          ))
-        }
-      </div>
-    </section>
+            <section class="mt-14" aria-labelledby="stack-title">
+                <div class="flex items-center gap-3">
+                    <h2 id="stack-title" class="shrink-0 font-medium">
+                        stack
+                    </h2>
+                    <Sticker
+                        id="anger-mark"
+                        tone="filament"
+                        size={30}
+                        rotate={-16}
+                        class="-translate-y-1"
+                    />
+                    <span class="anim-rule h-px flex-1 bg-rule"></span>
+                </div>
+                <div class="mt-5">
+                    <StackList />
+                </div>
+            </section>
+        </main>
+    </div>
 
-    <section class="px-gutter pt-12">
-      <RuledHeading>stack</RuledHeading>
-      <div class="mt-4">
-        <StackList />
-      </div>
-    </section>
-
-    <section class="px-gutter pt-12">
-      <Quote />
-    </section>
-  </Shell>
+    <SiteFooter />
 </Base>
+
+<style>
+    .ascii-art {
+        margin: 0;
+        overflow: hidden;
+        user-select: none;
+        white-space: pre;
+        text-align: center;
+        font-family: var(--font-mono);
+        font-weight: 500;
+        line-height: 1.08;
+        letter-spacing: 0;
+        color: color-mix(in oklch, var(--color-ink) 62%, transparent);
+    }
+    .hero-ascii {
+        position: relative;
+        width: 100%;
+        height: clamp(260px, 42vw, 400px);
+        margin: 0;
+        overflow: hidden;
+        -webkit-mask-image:
+            linear-gradient(
+                to bottom,
+                black 0%,
+                rgba(0, 0, 0, 0.5) 45%,
+                rgba(0, 0, 0, 0.18) 75%,
+                transparent 100%
+            ),
+            linear-gradient(
+                to right,
+                transparent,
+                black 7%,
+                black 93%,
+                transparent
+            );
+        mask-image:
+            linear-gradient(
+                to bottom,
+                black 0%,
+                rgba(0, 0, 0, 0.5) 45%,
+                rgba(0, 0, 0, 0.18) 75%,
+                transparent 100%
+            ),
+            linear-gradient(
+                to right,
+                transparent,
+                black 7%,
+                black 93%,
+                transparent
+            );
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+        user-select: none;
+    }
+    .bio-link {
+        position: relative;
+        display: inline-block;
+        margin-inline: 0.07em;
+        color: var(--color-ink);
+        font-weight: 550;
+        line-height: 1.35;
+        text-decoration: none;
+        transition: color 220ms var(--ease-out-quint);
+    }
+    .bio-link:hover {
+        color: var(--color-filament);
+    }
+    .bio-underline {
+        position: absolute;
+        left: 0;
+        bottom: -3px;
+        width: 100%;
+        height: 7px;
+        overflow: hidden;
+        color: var(--color-filament);
+        line-height: 0;
+        pointer-events: none;
+    }
+    .bio-underline :global(svg) {
+        display: block;
+        width: 100% !important;
+        height: 16px !important;
+        max-width: 100%;
+    }
+    .swap-wrap {
+        display: inline-grid;
+        vertical-align: top;
+    }
+    .swap-wrap > * {
+        grid-area: 1 / 1;
+    }
+    .swap-sizer {
+        visibility: hidden;
+        pointer-events: none;
+    }
+    [data-swap] {
+        transition:
+            filter 190ms ease,
+            opacity 190ms ease;
+    }
+    .swap-blur {
+        filter: blur(3px);
+        opacity: 0.35;
+    }
+    .role-fade {
+        transition: opacity 500ms ease;
+    }
+    .role-fade.is-swapping {
+        opacity: 0;
+    }
+    .view-all {
+        display: block;
+        width: fit-content;
+        margin: 14px auto 0;
+        padding: 4px 10px;
+        border-radius: 999px;
+        color: var(--color-ink-dim);
+        font-size: 0.73rem;
+        transition:
+            color 180ms var(--ease-out-quint),
+            background-color 180ms var(--ease-out-quint),
+            transform 180ms var(--ease-out-quint);
+    }
+    .view-all:hover {
+        background: color-mix(in oklch, var(--color-surface) 75%, transparent);
+        color: var(--color-ink);
+    }
+    .view-all:active {
+        transform: scale(0.96);
+    }
+    .exp-tile {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        flex: none;
+        color: var(--color-ink);
+        transition: transform 320ms var(--ease-out-quint);
+    }
+    .tile-glyph-wrap {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        z-index: 2;
+        transform: translate(-50%, -50%);
+        padding: 3px;
+        border-radius: 999px;
+        background: color-mix(in oklch, var(--color-ground) 72%, transparent);
+        line-height: 0;
+    }
+    .group:hover .exp-tile {
+        transform: translateY(-2px) rotate(-2deg);
+    }
+</style>
+
+<script>
+    document.addEventListener("click", async (event) => {
+        const target = event.target as HTMLElement | null;
+        const button = target?.closest<HTMLButtonElement>("[data-copy]");
+        if (!button) return;
+        const label = button.querySelector("[data-copy-label]");
+        if (!label) return;
+        try {
+            await navigator.clipboard.writeText(button.dataset.copy ?? "");
+            label.textContent = "copied";
+        } catch {
+            label.textContent = "select it";
+        }
+        setTimeout(() => (label.textContent = "copy"), 2000);
+    });
+
+    document
+        .querySelectorAll<HTMLElement>("[data-swaplink]")
+        .forEach((link) => {
+            const key = link.getAttribute("data-swaplink");
+            const target = document.querySelector<HTMLElement>(
+                `[data-swap="${key}"]`,
+            );
+            if (!target) return;
+            const dflt = target.textContent ?? "";
+            const hov = target.getAttribute("data-hover") ?? dflt;
+            let timer = 0;
+            const swap = (txt: string) => {
+                target.classList.add("swap-blur");
+                window.clearTimeout(timer);
+                timer = window.setTimeout(() => {
+                    target.textContent = "";
+                    target.classList.remove("swap-blur");
+                    let i = 0;
+                    const step = () => {
+                        i++;
+                        target.textContent = txt.slice(0, i);
+                        if (i < txt.length) timer = window.setTimeout(step, 16);
+                    };
+                    step();
+                }, 190);
+            };
+            link.addEventListener("mouseenter", () => swap(hov));
+            link.addEventListener("mouseleave", () => swap(dflt));
+        });
+
+    const rotator = document.querySelector<HTMLElement>("[data-rotator]");
+    if (
+        rotator &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+        const words = [
+            "full-stack engineer",
+            "frontend heavy",
+            "building parchi",
+            "rust on weekends",
+            "open to work",
+        ];
+        let wi = 0;
+        setInterval(() => {
+            rotator.classList.add("is-swapping");
+            setTimeout(() => {
+                wi = (wi + 1) % words.length;
+                rotator.textContent = words[wi];
+                rotator.classList.remove("is-swapping");
+            }, 500);
+        }, 3400);
+    }
+</script>

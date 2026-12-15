@@ -19,7 +19,7 @@ function iconPath(slug: string | undefined): string | null {
         <dt class="data pt-[0.35em] uppercase text-ink-soft">{layer}</dt>
         <dd class="flex flex-wrap gap-x-2 gap-y-2">
           {tools.map((tool) => {
-            const path = iconPath(tool.icon);
+            const path = iconPath((tool as { icon?: string }).icon);
             return (
               <a
                 href={tool.url}
