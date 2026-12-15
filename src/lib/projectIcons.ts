@@ -1,15 +1,37 @@
-export const PROJECT_ICONS: Record<string, string | null> = {
-  parchi: "/works/parchi-icon.png",
-  bagdaddy: "/works/bagdaddy-icon.png",
-  packdaddy: "/works/packdaddy-favicon.svg",
-  journally: "/works/journally-favicon.ico",
-  "align-network": null,
-  gitwise: null,
-  weft: null,
-  whirligig: null,
+export type ShaderKind =
+  | "metaballs"
+  | "voronoi"
+  | "simplex-noise"
+  | "swirl"
+  | "grain-gradient"
+  | "dithering";
+
+export const PROJECT_GLYPHS: Record<string, string> = {
+  weft: "paper-plane",
+  parchi: "spiral-notebook",
+  whirligig: "spiral",
+  "align-network": "circle-ring",
+  packdaddy: "torn-masking-tape",
+  bagdaddy: "game-coin-stack",
+  gitwise: "dotted-trail",
+  journally: "yellow-pencil",
 };
 
-export const PROJECT_TONES: Record<string, "filament" | "moss" | "sky" | "rose" | "gold"> = {
+export const PROJECT_SHADERS: Record<string, ShaderKind> = {
+  weft: "simplex-noise",
+  parchi: "grain-gradient",
+  whirligig: "swirl",
+  "align-network": "voronoi",
+  packdaddy: "metaballs",
+  bagdaddy: "dithering",
+  gitwise: "grain-gradient",
+  journally: "voronoi",
+};
+
+export const PROJECT_TONES: Record<
+  string,
+  "filament" | "moss" | "sky" | "rose" | "gold"
+> = {
   parchi: "moss",
   bagdaddy: "gold",
   packdaddy: "sky",
@@ -20,8 +42,12 @@ export const PROJECT_TONES: Record<string, "filament" | "moss" | "sky" | "rose" 
   whirligig: "gold",
 };
 
-export function projectIcon(id: string) {
-  return PROJECT_ICONS[id] ?? null;
+export function projectGlyph(id: string) {
+  return PROJECT_GLYPHS[id] ?? "asterisk";
+}
+
+export function projectShader(id: string): ShaderKind {
+  return PROJECT_SHADERS[id] ?? "dithering";
 }
 
 export function projectTone(id: string) {

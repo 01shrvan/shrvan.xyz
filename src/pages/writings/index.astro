@@ -15,7 +15,7 @@ const monthYear = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
 });
 const stamp = (d: Date) => monthYear.format(d).toLowerCase();
-const tones = ["filament", "moss", "sky", "rose", "gold"] as const;
+const glyphs = ["speech-bubble", "open-book", "yellow-pencil", "lightning-bolt", "sleepy-fox"];
 ---
 
 <Base
@@ -26,10 +26,12 @@ const tones = ["filament", "moss", "sky", "rose", "gold"] as const;
     <PageHead
       title="writings"
       lede="notes and devlogs on things i learn and break"
+      sticker="question-mark"
+      tone="rose"
     />
 
     <section class="px-gutter pt-12">
-      <RuledHeading count={posts.length}>all</RuledHeading>
+      <RuledHeading count={posts.length} sticker="zigzag-scribble" tone="moss">all</RuledHeading>
       <div class="entry-list mt-4">
         {
           posts.map((post, i) => (
@@ -39,7 +41,7 @@ const tones = ["filament", "moss", "sky", "rose", "gold"] as const;
               stamp={stamp(post.data.date)}
               description={post.data.tldr}
               index={i}
-              tone={tones[i % tones.length]}
+              glyph={glyphs[i % glyphs.length]}
             />
           ))
         }

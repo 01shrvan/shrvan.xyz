@@ -1,5 +1,5 @@
 ---
-import ShaderTile from "@/components/ShaderTile";
+import Sticker from "@/components/Sticker.astro";
 
 interface Props {
   title: string;
@@ -10,9 +10,7 @@ interface Props {
   stack?: readonly string[];
   external?: boolean;
   index?: number;
-  icon?: string | null;
-  tone?: "filament" | "moss" | "sky" | "rose" | "gold";
-  letter?: string;
+  glyph?: string;
 }
 
 const {
@@ -24,12 +22,8 @@ const {
   stack = [],
   external = false,
   index = 0,
-  icon,
-  tone = "filament",
-  letter,
+  glyph = "asterisk",
 } = Astro.props;
-
-const initial = letter ?? title.trim().charAt(0).toLowerCase();
 ---
 
 <a
@@ -43,13 +37,7 @@ const initial = letter ?? title.trim().charAt(0).toLowerCase();
 
   <div class="relative flex items-start gap-3 sm:gap-4">
     <span class="tile-48" aria-hidden="true">
-      {
-        icon ? (
-          <img src={icon} alt="" class="size-full object-contain p-1.5" loading="lazy" />
-        ) : (
-          <ShaderTile client:visible tone={tone} variant={index} label={initial} />
-        )
-      }
+      <Sticker id={glyph} size={30} />
     </span>
 
     <div class="min-w-0 flex-1">
@@ -110,14 +98,7 @@ const initial = letter ?? title.trim().charAt(0).toLowerCase();
     width: 48px;
     height: 48px;
     flex: none;
-    overflow: hidden;
-    border: 1px solid var(--color-rule);
-    border-radius: 11px;
-    background: var(--color-surface);
     transition: transform 320ms var(--ease-out-quint);
-  }
-  .tile-48 :global(canvas) {
-    display: block;
   }
   a:hover .tile-48 {
     transform: translateY(-2px) rotate(-2deg);
