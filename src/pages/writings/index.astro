@@ -15,6 +15,7 @@ const monthYear = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
 });
 const stamp = (d: Date) => monthYear.format(d).toLowerCase();
+const tones = ["filament", "moss", "sky", "rose", "gold"] as const;
 ---
 
 <Base
@@ -29,7 +30,7 @@ const stamp = (d: Date) => monthYear.format(d).toLowerCase();
 
     <section class="px-gutter pt-12">
       <RuledHeading count={posts.length}>all</RuledHeading>
-      <div class="mt-2">
+      <div class="entry-list mt-4">
         {
           posts.map((post, i) => (
             <EntryRow
@@ -38,6 +39,7 @@ const stamp = (d: Date) => monthYear.format(d).toLowerCase();
               stamp={stamp(post.data.date)}
               description={post.data.tldr}
               index={i}
+              tone={tones[i % tones.length]}
             />
           ))
         }

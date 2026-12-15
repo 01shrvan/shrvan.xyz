@@ -5,6 +5,7 @@ import Shell from "@/components/Shell.astro";
 import PageHead from "@/components/PageHead.astro";
 import RuledHeading from "@/components/RuledHeading.astro";
 import EntryRow from "@/components/EntryRow.astro";
+import { projectIcon, projectTone } from "@/lib/projectIcons";
 
 const works = (await getCollection("works")).sort(
   (a, b) => a.data.order - b.data.order,
@@ -28,7 +29,7 @@ const hasDetail = (w: { body?: string; data: { verify: unknown[]; numbers: unkno
 
     <section class="px-gutter pt-12">
       <RuledHeading count={works.length}>all</RuledHeading>
-      <div class="mt-2">
+      <div class="entry-list mt-4">
         {
           works.map((entry, i) => (
             <EntryRow
@@ -39,6 +40,8 @@ const hasDetail = (w: { body?: string; data: { verify: unknown[]; numbers: unkno
               description={entry.data.description}
               external={!hasDetail(entry)}
               index={i}
+              icon={projectIcon(entry.id)}
+              tone={projectTone(entry.id)}
             />
           ))
         }

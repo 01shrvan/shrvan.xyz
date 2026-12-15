@@ -1,0 +1,67 @@
+---
+import { findSticker, toSvgString } from "trazo-stickers/svg";
+
+interface Props {
+  id: string;
+  size?: number;
+  rotate?: number;
+  tone?: "filament" | "moss" | "sky" | "rose" | "gold" | "ink" | "mix";
+  class?: string;
+  title?: string;
+}
+
+const {
+  id,
+  size = 40,
+  rotate = 0,
+  tone = "mix",
+  class: className = "",
+  title,
+} = Astro.props;
+
+const def = findSticker(id);
+const color = tone === "mix" ? undefined : "currentColor";
+const svg = def
+  ? toSvgString(def, { size: 96, color, rotate, title })
+  : "";
+const toneColor =
+  tone === "filament"
+    ? "var(--color-filament)"
+    : tone === "moss"
+      ? "var(--color-moss)"
+      : tone === "sky"
+        ? "var(--color-sky)"
+        : tone === "rose"
+          ? "var(--color-rose)"
+          : tone === "gold"
+            ? "var(--color-gold)"
+            : tone === "ink"
+              ? "var(--color-ink)"
+              : undefined;
+---
+
+{
+  svg && (
+    <span
+      class:list={["sticker", className]}
+      style={`width:${size}px;height:${size}px;color:${toneColor ?? "inherit"}`}
+      aria-hidden={title ? undefined : "true"}
+    >
+      <Fragment set:html={svg} />
+    </span>
+  )
+}
+
+<style>
+  .sticker {
+    display: inline-block;
+    flex: none;
+    line-height: 0;
+    pointer-events: none;
+  }
+  .sticker :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

@@ -1,4 +1,6 @@
 ---
+import ShaderTile from "@/components/ShaderTile";
+
 interface Props {
   title: string;
   href: string;
@@ -8,6 +10,9 @@ interface Props {
   stack?: readonly string[];
   external?: boolean;
   index?: number;
+  icon?: string | null;
+  tone?: "filament" | "moss" | "sky" | "rose" | "gold";
+  letter?: string;
 }
 
 const {
@@ -19,7 +24,12 @@ const {
   stack = [],
   external = false,
   index = 0,
+  icon,
+  tone = "filament",
+  letter,
 } = Astro.props;
+
+const initial = letter ?? title.trim().charAt(0).toLowerCase();
 ---
 
 <a
@@ -27,50 +37,89 @@ const {
   target={external ? "_blank" : undefined}
   rel={external ? "noopener noreferrer" : undefined}
   style={`animation-delay:${90 + index * 45}ms`}
-  class="anim-lift group -mx-2 block px-2 py-3 transition-colors duration-200 hover:bg-surface"
+  class="entry-row anim-lift group relative -mx-2 block px-2 py-3.5 active:scale-[0.995]"
 >
-  <div class="sm:grid sm:grid-cols-[var(--spacing-rail)_minmax(0,1fr)] sm:gap-x-4">
-    {stamp && <span class="data text-ink-soft">{stamp}</span>}
+  <span class="pointer-events-none absolute inset-0 bg-surface opacity-0 transition-opacity duration-200 group-hover:opacity-100" aria-hidden="true"></span>
 
-    <div class="flex min-w-0 items-baseline gap-x-4">
-      <span class="min-w-0 font-medium transition-colors duration-200 group-hover:text-filament">
-        {title}
-      </span>
+  <div class="relative flex items-start gap-3 sm:gap-4">
+    <span class="tile-48" aria-hidden="true">
+      {
+        icon ? (
+          <img src={icon} alt="" class="size-full object-contain p-1.5" loading="lazy" />
+        ) : (
+          <ShaderTile client:visible tone={tone} variant={index} label={initial} />
+        )
+      }
+    </span>
 
-      <span class="leader hidden sm:block"></span>
+    <div class="min-w-0 flex-1">
+      <div class="flex items-baseline gap-x-3">
+        <span class="min-w-0 truncate font-medium transition-colors duration-200 group-hover:text-filament">
+          {title}
+        </span>
+        <span class="leader hidden sm:block"></span>
+        {meta && <span class="data hidden shrink-0 text-ink-soft transition-opacity duration-200 group-hover:opacity-100 sm:block">{meta}</span>}
+        <svg
+          class="hidden size-3.5 shrink-0 translate-y-0.5 text-ink-soft opacity-0 transition-all duration-200 ease-out-quint group-hover:translate-x-0.5 group-hover:opacity-100 sm:block"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 17 17 7M8 7h9v9"></path>
+        </svg>
+      </div>
 
-      {meta && <span class="data shrink-0 text-ink-soft">{meta}</span>}
+      {
+        description && (
+          <p class="mt-1 line-clamp-2 text-step--1 leading-relaxed text-ink-soft transition-opacity duration-200 group-hover:text-ink-soft">
+            {description}
+          </p>
+        )
+      }
 
-      <svg
-        class="hidden size-3.5 shrink-0 translate-y-0.5 text-ink-soft opacity-0 transition-all duration-200 ease-out-quint group-hover:translate-x-0.5 group-hover:opacity-100 sm:block"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M7 17 17 7M8 7h9v9"></path>
-      </svg>
+      {
+        stack.length > 0 && (
+          <p class="data mt-2 flex flex-wrap gap-x-2 gap-y-1 text-ink-soft/80">
+            {stack.map((tool) => (
+              <span class="border border-rule px-1.5 py-0.5">{tool}</span>
+            ))}
+          </p>
+        )
+      }
     </div>
+
+    {
+      stamp && (
+        <span class="data shrink-0 pt-1 text-ink-dim opacity-60 transition-opacity duration-200 group-hover:opacity-100">
+          {stamp}
+        </span>
+      )
+    }
   </div>
-
-  {
-    description && (
-      <p class="mt-1 text-step--1 leading-relaxed text-ink-soft sm:col-start-2">
-        {description}
-      </p>
-    )
-  }
-
-  {
-    stack.length > 0 && (
-      <p class="data mt-2 flex flex-wrap gap-x-2 gap-y-1 text-ink-soft/80 sm:col-start-2">
-        {stack.map((tool) => (
-          <span class="border px-1.5 py-0.5">{tool}</span>
-        ))}
-      </p>
-    )
-  }
 </a>
+
+<style>
+  .tile-48 {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex: none;
+    overflow: hidden;
+    border: 1px solid var(--color-rule);
+    border-radius: 11px;
+    background: var(--color-surface);
+    transition: transform 320ms var(--ease-out-quint);
+  }
+  .tile-48 :global(canvas) {
+    display: block;
+  }
+  a:hover .tile-48 {
+    transform: translateY(-2px) rotate(-2deg);
+  }
+</style>
