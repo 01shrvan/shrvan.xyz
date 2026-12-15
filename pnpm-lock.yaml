@@ -17,12 +17,18 @@ importers:
       '@astrojs/sitemap':
         specifier: ^3.7.3
         version: 3.7.3
-      '@fontsource-variable/martian-mono':
-        specifier: ^5.3.0
-        version: 5.3.0
-      '@fontsource-variable/schibsted-grotesk':
-        specifier: ^5.3.0
-        version: 5.3.0
+      '@fontsource-variable/geist-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/inter':
+        specifier: ^5.3.2
+        version: 5.3.2
+      '@fontsource-variable/space-grotesk':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/instrument-serif':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@paper-design/shaders-react':
         specifier: ^0.0.80
         version: 0.0.80(@types/react@19.3.0)(react@19.2.6)
@@ -532,11 +538,17 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource-variable/martian-mono@5.3.0':
-    resolution: {integrity: sha512-0wVODx9ILwNnaYC4XCuSaFRYtj1Prd89MRVaSuv2ng6zLiQkS4SepaWEPefs7vqCZS8sbEOA8jb/4F5KNMnGdg==}
+  '@fontsource-variable/geist-mono@5.3.1':
+    resolution: {integrity: sha512-v56FPkAweNYp/9XlfU2pTs+8nDAKDuP8VGyXty/95BDJjEuGftAY7sWQ58C7iQF2MXM4rL2zGlpzPDIEGJWebw==}
 
-  '@fontsource-variable/schibsted-grotesk@5.3.0':
-    resolution: {integrity: sha512-ndS6H/KICWANchlHF3q4UdZD+xrZ3Ji0rUobIuXlgvDUzDfqZDsVuXPXZb636nJZMHE9zZ9Fmwgqazm8hMB50Q==}
+  '@fontsource-variable/inter@5.3.2':
+    resolution: {integrity: sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A==}
+
+  '@fontsource-variable/space-grotesk@5.3.1':
+    resolution: {integrity: sha512-GhwnT6YFaclGwj/9pICM7l1TIXxlV1SH4m2hc0dFkkrmonervA/Hl88sMblYVYMFxfDVLaUQ7Hr4xw8lqM4+Dg==}
+
+  '@fontsource/instrument-serif@5.3.1':
+    resolution: {integrity: sha512-Z1xRLMeqGfl774ebhwMG7LeOjheQVb/y8vonL7stYirkT/tKA506JJr2Pa0gwHBaiYMMf6CN+cw9bpPhBKdhHQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -3110,9 +3122,13 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource-variable/martian-mono@5.3.0': {}
+  '@fontsource-variable/geist-mono@5.3.1': {}
 
-  '@fontsource-variable/schibsted-grotesk@5.3.0': {}
+  '@fontsource-variable/inter@5.3.2': {}
+
+  '@fontsource-variable/space-grotesk@5.3.1': {}
+
+  '@fontsource/instrument-serif@5.3.1': {}
 
   '@img/colour@1.1.0':
     optional: true

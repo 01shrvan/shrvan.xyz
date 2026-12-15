@@ -1,24 +1,33 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-@import "@fontsource-variable/schibsted-grotesk";
-@import "@fontsource-variable/martian-mono";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource/instrument-serif";
+@import "@fontsource/instrument-serif/400-italic.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant light (&:where(.light, .light *));
 
 @theme {
-  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Martian Mono Variable", ui-monospace, monospace;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-ground: oklch(0.202 0.007 66);
-  --color-surface: oklch(0.255 0.008 66);
-  --color-ink: oklch(0.945 0.038 90);
-  --color-ink-soft: oklch(0.735 0.032 86);
-  --color-ink-dim: oklch(0.45 0.022 82);
-  --color-rule: oklch(0.44 0.022 82);
-  --color-rule-strong: oklch(0.58 0.026 84);
-  --color-filament: oklch(0.72 0.17 46);
+  --color-ground: oklch(0.185 0.024 272);
+  --color-surface: oklch(0.235 0.026 272);
+  --color-ink: oklch(0.946 0.026 88);
+  --color-ink-soft: oklch(0.765 0.024 88);
+  --color-ink-dim: oklch(0.525 0.026 272);
+  --color-rule: oklch(0.365 0.028 272);
+  --color-rule-strong: oklch(0.515 0.032 272);
+  --color-filament: oklch(0.755 0.165 48);
+  --color-moss: oklch(0.745 0.115 152);
+  --color-sky: oklch(0.765 0.105 242);
+  --color-rose: oklch(0.775 0.115 8);
+  --color-gold: oklch(0.825 0.125 82);
 
   --text-step--1: clamp(0.78rem, 0.75rem + 0.15vw, 0.85rem);
   --text-step-0: clamp(0.95rem, 0.9rem + 0.24vw, 1.08rem);
@@ -40,22 +49,28 @@
 }
 
 :root {
-  --grain-opacity: 0.075;
-  --field-ink: 242 232 201;
+  --grain-opacity: 0.09;
+  --grain-blur-opacity: 0.16;
+  --field-ink: 245 216 180;
   --field-gain: 1;
 }
 
 :root.light {
-  --color-ground: oklch(0.955 0.022 88);
-  --color-surface: oklch(0.915 0.026 88);
-  --color-ink: oklch(0.235 0.012 62);
-  --color-ink-soft: oklch(0.435 0.014 70);
-  --color-ink-dim: oklch(0.68 0.022 82);
-  --color-rule: oklch(0.7 0.022 82);
-  --color-rule-strong: oklch(0.55 0.02 78);
-  --color-filament: oklch(0.53 0.17 40);
+  --color-ground: oklch(0.967 0.018 88);
+  --color-surface: oklch(0.933 0.026 86);
+  --color-ink: oklch(0.238 0.036 272);
+  --color-ink-soft: oklch(0.425 0.031 270);
+  --color-ink-dim: oklch(0.635 0.026 270);
+  --color-rule: oklch(0.805 0.022 84);
+  --color-rule-strong: oklch(0.635 0.031 84);
+  --color-filament: oklch(0.535 0.19 38);
+  --color-moss: oklch(0.505 0.098 152);
+  --color-sky: oklch(0.525 0.112 242);
+  --color-rose: oklch(0.575 0.142 8);
+  --color-gold: oklch(0.68 0.128 82);
 
-  --grain-opacity: 0.04;
+  --grain-opacity: 0.055;
+  --grain-blur-opacity: 0.1;
   --field-ink: 168 72 44;
   --field-gain: 0.58;
 }
@@ -101,9 +116,30 @@
 
 @layer components {
   .display {
+    font-family: var(--font-display);
     font-weight: 600;
     line-height: 1.1;
     letter-spacing: -0.015em;
+  }
+
+  .serif-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .paper-field {
+    position: fixed;
+    inset: -14%;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: var(--grain-blur-opacity);
+    filter: blur(16px) saturate(1.05);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.016' numOctaves='4' seed='18' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+    background-size: 520px 520px;
+    mix-blend-mode: soft-light;
   }
 
   .data {
@@ -167,6 +203,17 @@
   }
   .link:hover {
     text-decoration-color: var(--color-filament);
+  }
+
+  .entry-list {
+    border-top: 1px solid var(--color-rule);
+  }
+  .entry-row {
+    border-bottom: 1px solid var(--color-rule);
+    transition: border-color 200ms var(--ease-out-quint);
+  }
+  .entry-row:hover {
+    border-bottom-color: var(--color-surface);
   }
 }
 

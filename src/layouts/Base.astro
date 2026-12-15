@@ -61,17 +61,19 @@ const ogImage = new URL(image, Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <meta name="theme-color" content="#2b2723" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f7f1e4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="oklch(0.185 0.024 272)" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="oklch(0.967 0.018 88)" media="(prefers-color-scheme: light)" />
 
     <script is:inline>
       (() => {
         const apply = (root) => {
-          let dark = false;
+          let saved = null;
           try {
-            dark = localStorage.getItem("theme") === "dark";
+            saved = localStorage.getItem("theme");
           } catch {
           }
+          const hour = new Date().getHours();
+          const dark = saved === "dark" || saved === "light" ? saved === "dark" : hour < 7 || hour >= 19;
           root.classList.toggle("dark", dark);
           root.classList.toggle("light", !dark);
         };
@@ -96,6 +98,9 @@ const ogImage = new URL(image, Astro.site);
       Skip to content
     </a>
 
-    <slot />
+    <div class="paper-field" aria-hidden="true"></div>
+    <div class="relative z-10">
+      <slot />
+    </div>
   </body>
 </html>
