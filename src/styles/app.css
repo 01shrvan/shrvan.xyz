@@ -11,321 +11,329 @@
 @custom-variant light (&:where(.light, .light *));
 
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-display:
+        "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui,
+        sans-serif;
+    --font-serif: "Instrument Serif", Georgia, serif;
+    --font-mono:
+        "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-ground: oklch(0.185 0.024 272);
-  --color-surface: oklch(0.235 0.026 272);
-  --color-ink: oklch(0.946 0.026 88);
-  --color-ink-soft: oklch(0.765 0.024 88);
-  --color-ink-dim: oklch(0.525 0.026 272);
-  --color-rule: oklch(0.365 0.028 272);
-  --color-rule-strong: oklch(0.515 0.032 272);
-  --color-filament: oklch(0.755 0.165 48);
-  --color-moss: oklch(0.745 0.115 152);
-  --color-sky: oklch(0.765 0.105 242);
-  --color-rose: oklch(0.775 0.115 8);
-  --color-gold: oklch(0.825 0.125 82);
+    --color-ground: oklch(0.185 0.024 272);
+    --color-surface: oklch(0.235 0.026 272);
+    --color-ink: oklch(0.946 0.026 88);
+    --color-ink-soft: oklch(0.765 0.024 88);
+    --color-ink-dim: oklch(0.525 0.026 272);
+    --color-rule: oklch(0.365 0.028 272);
+    --color-rule-strong: oklch(0.515 0.032 272);
+    --color-filament: oklch(0.755 0.165 48);
+    --color-moss: oklch(0.745 0.115 152);
+    --color-sky: oklch(0.765 0.105 242);
+    --color-rose: oklch(0.775 0.115 8);
+    --color-gold: oklch(0.825 0.125 82);
 
-  --text-step--1: clamp(0.78rem, 0.75rem + 0.15vw, 0.85rem);
-  --text-step-0: clamp(0.95rem, 0.9rem + 0.24vw, 1.08rem);
-  --text-step-1: clamp(1.19rem, 1.1rem + 0.42vw, 1.44rem);
-  --text-step-2: clamp(1.48rem, 1.34rem + 0.72vw, 1.92rem);
-  --text-display: clamp(1.7rem, 1.4rem + 1.2vw, 2.1rem);
-  --text-display-sm: clamp(1.45rem, 1.25rem + 0.9vw, 1.8rem);
+    --text-step--1: clamp(0.78rem, 0.75rem + 0.15vw, 0.85rem);
+    --text-step-0: clamp(0.95rem, 0.9rem + 0.24vw, 1.08rem);
+    --text-step-1: clamp(1.19rem, 1.1rem + 0.42vw, 1.44rem);
+    --text-step-2: clamp(1.48rem, 1.34rem + 0.72vw, 1.92rem);
+    --text-display: clamp(1.7rem, 1.4rem + 1.2vw, 2.1rem);
+    --text-display-sm: clamp(1.45rem, 1.25rem + 0.9vw, 1.8rem);
 
-  --spacing-gutter: clamp(1.15rem, 0.6rem + 2.4vw, 2.6rem);
+    --spacing-gutter: clamp(1.15rem, 0.6rem + 2.4vw, 2.6rem);
 
-  --spacing-rail: 7rem;
-  --spacing-rail-offset: 8rem;
+    --spacing-rail: 7rem;
+    --spacing-rail-offset: 8rem;
 
-  --container-sheet: 46rem;
-  --container-measure: 62ch;
+    --container-sheet: 46rem;
+    --container-measure: 62ch;
 
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
-  --grain-opacity: 0.09;
-  --grain-blur-opacity: 0.16;
-  --field-ink: 245 216 180;
-  --field-gain: 1;
+    --grain-opacity: 0.09;
+    --grain-blur-opacity: 0.16;
+    --field-ink: 245 216 180;
+    --field-gain: 1;
 }
 
 :root.light {
-  --color-ground: oklch(0.967 0.018 88);
-  --color-surface: oklch(0.933 0.026 86);
-  --color-ink: oklch(0.238 0.036 272);
-  --color-ink-soft: oklch(0.425 0.031 270);
-  --color-ink-dim: oklch(0.635 0.026 270);
-  --color-rule: oklch(0.805 0.022 84);
-  --color-rule-strong: oklch(0.635 0.031 84);
-  --color-filament: oklch(0.535 0.19 38);
-  --color-moss: oklch(0.505 0.098 152);
-  --color-sky: oklch(0.525 0.112 242);
-  --color-rose: oklch(0.575 0.142 8);
-  --color-gold: oklch(0.68 0.128 82);
+    --color-ground: oklch(0.967 0.018 88);
+    --color-surface: oklch(0.933 0.026 86);
+    --color-ink: oklch(0.238 0.036 272);
+    --color-ink-soft: oklch(0.425 0.031 270);
+    --color-ink-dim: oklch(0.635 0.026 270);
+    --color-rule: oklch(0.805 0.022 84);
+    --color-rule-strong: oklch(0.635 0.031 84);
+    --color-filament: oklch(0.535 0.19 38);
+    --color-moss: oklch(0.505 0.098 152);
+    --color-sky: oklch(0.525 0.112 242);
+    --color-rose: oklch(0.575 0.142 8);
+    --color-gold: oklch(0.68 0.128 82);
 
-  --grain-opacity: 0.055;
-  --grain-blur-opacity: 0.1;
-  --field-ink: 168 72 44;
-  --field-gain: 0.58;
+    --grain-opacity: 0.055;
+    --grain-blur-opacity: 0.1;
+    --field-ink: 168 72 44;
+    --field-gain: 0.58;
 }
 
 @layer base {
-  * {
-    border-color: var(--color-rule);
-  }
+    * {
+        border-color: var(--color-rule);
+    }
 
-  html {
-    -webkit-text-size-adjust: 100%;
-  }
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
 
-  body {
-    background: var(--color-ground);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
-    font-size: var(--text-step-0);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
+    body {
+        background: var(--color-ground);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        font-size: var(--text-step-0);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        transition:
+            background-color 600ms ease,
+            color 600ms ease;
+    }
 
-  ::selection {
-    background: var(--color-filament);
-    color: var(--color-ground);
-  }
+    html.theme-switching *,
+    html.theme-switching *::before,
+    html.theme-switching *::after ::selection {
+        background: var(--color-filament);
+        color: var(--color-ground);
+    }
 
-  :focus-visible {
-    outline: 2px solid var(--color-filament);
-    outline-offset: 3px;
-  }
+    :focus-visible {
+        outline: 2px solid var(--color-filament);
+        outline-offset: 3px;
+    }
 
-  h1,
-  h2,
-  h3 {
-    text-wrap: balance;
-  }
-  p {
-    text-wrap: pretty;
-  }
+    h1,
+    h2,
+    h3 {
+        text-wrap: balance;
+    }
+    p {
+        text-wrap: pretty;
+    }
 }
 
 @layer components {
-  .display {
-    font-family: var(--font-display);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.015em;
-  }
+    .display {
+        font-family: var(--font-display);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.015em;
+    }
 
-  .serif-accent {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: 0;
-  }
+    .serif-accent {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-weight: 400;
+        letter-spacing: 0;
+    }
 
-  .paper-field {
-    position: fixed;
-    inset: -14%;
-    z-index: 0;
-    overflow: hidden;
-    pointer-events: none;
-    opacity: var(--grain-blur-opacity);
-    filter: blur(16px) saturate(1.05);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.016' numOctaves='4' seed='18' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
-    background-size: 520px 520px;
-    mix-blend-mode: soft-light;
-  }
+    .paper-field {
+        position: fixed;
+        inset: -14%;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+        opacity: var(--grain-blur-opacity);
+        filter: blur(16px) saturate(1.05);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.016' numOctaves='4' seed='18' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+        background-size: 520px 520px;
+        mix-blend-mode: soft-light;
+    }
 
-  .data {
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.02em;
-    font-variant-numeric: tabular-nums;
-  }
+    .data {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        letter-spacing: 0.02em;
+        font-variant-numeric: tabular-nums;
+    }
 
-  .reg-mark {
-    position: absolute;
-    width: 9px;
-    height: 9px;
-    pointer-events: none;
-    z-index: 2;
-    transform: translate(-50%, 50%);
-  }
-  .reg-mark::before,
-  .reg-mark::after {
-    content: "";
-    position: absolute;
-    background: var(--color-rule-strong);
-  }
-  .reg-mark::before {
-    inset-block: 0;
-    left: 4px;
-    width: 1px;
-  }
-  .reg-mark::after {
-    inset-inline: 0;
-    top: 4px;
-    height: 1px;
-  }
+    .reg-mark {
+        position: absolute;
+        width: 9px;
+        height: 9px;
+        pointer-events: none;
+        z-index: 2;
+        transform: translate(-50%, 50%);
+    }
+    .reg-mark::before,
+    .reg-mark::after {
+        content: "";
+        position: absolute;
+        background: var(--color-rule-strong);
+    }
+    .reg-mark::before {
+        inset-block: 0;
+        left: 4px;
+        width: 1px;
+    }
+    .reg-mark::after {
+        inset-inline: 0;
+        top: 4px;
+        height: 1px;
+    }
 
-  .leader {
-    flex: 1 1 auto;
-    min-width: 1.5rem;
-    align-self: flex-end;
-    height: 1px;
-    margin-bottom: 0.42em;
-    background-image: radial-gradient(
-      circle,
-      var(--color-rule-strong) 0.5px,
-      transparent 0.5px
-    );
-    background-size: 5px 1px;
-    background-repeat: repeat-x;
-  }
+    .leader {
+        flex: 1 1 auto;
+        min-width: 1.5rem;
+        align-self: flex-end;
+        height: 1px;
+        margin-bottom: 0.42em;
+        background-image: radial-gradient(
+            circle,
+            var(--color-rule-strong) 0.5px,
+            transparent 0.5px
+        );
+        background-size: 5px 1px;
+        background-repeat: repeat-x;
+    }
 
-  .link {
-    color: var(--color-filament);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
-    text-decoration-color: color-mix(
-      in oklch,
-      var(--color-filament),
-      transparent 60%
-    );
-    transition: text-decoration-color 180ms var(--ease-out-quint);
-  }
-  .link:hover {
-    text-decoration-color: var(--color-filament);
-  }
+    .link {
+        color: var(--color-filament);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.18em;
+        text-decoration-color: color-mix(
+            in oklch,
+            var(--color-filament),
+            transparent 60%
+        );
+        transition: text-decoration-color 180ms var(--ease-out-quint);
+    }
+    .link:hover {
+        text-decoration-color: var(--color-filament);
+    }
 
-  .entry-list {
-    border-top: 1px solid var(--color-rule);
-  }
-  .entry-row {
-    border-bottom: 1px solid var(--color-rule);
-    transition: border-color 200ms var(--ease-out-quint);
-  }
-  .entry-row:hover {
-    border-bottom-color: var(--color-surface);
-  }
+    .entry-list {
+        border-top: 1px solid var(--color-rule);
+    }
+    .entry-row {
+        border-bottom: 1px solid var(--color-rule);
+        transition: border-color 200ms var(--ease-out-quint);
+    }
+    .entry-row:hover {
+        border-bottom-color: var(--color-surface);
+    }
 }
 
 @utility grain {
-  &::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 40;
-    pointer-events: none;
-    opacity: var(--grain-opacity);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
+    &::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        pointer-events: none;
+        opacity: var(--grain-opacity);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
 }
 
 @keyframes rule-draw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
 }
 
 @keyframes lift {
-  from {
-    opacity: 0;
-    transform: translateY(0.55rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+    from {
+        opacity: 0;
+        transform: translateY(0.55rem);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 @keyframes pulse-mark {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.15;
-    transform: scale(0.7);
-  }
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.15;
+        transform: scale(0.7);
+    }
 }
 
 .anim-rule {
-  transform-origin: left center;
-  animation: rule-draw 900ms var(--ease-out-expo) both;
+    transform-origin: left center;
+    animation: rule-draw 900ms var(--ease-out-expo) both;
 }
 .anim-lift {
-  animation: lift 620ms var(--ease-out-quint) both;
+    animation: lift 620ms var(--ease-out-quint) both;
 }
 .anim-mark {
-  animation: pulse-mark 2.4s ease-in-out infinite;
+    animation: pulse-mark 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 .prose {
-  --tw-prose-body: var(--color-ink-soft);
-  --tw-prose-headings: var(--color-ink);
-  --tw-prose-lead: var(--color-ink-soft);
-  --tw-prose-links: var(--color-filament);
-  --tw-prose-bold: var(--color-ink);
-  --tw-prose-counters: var(--color-ink-soft);
-  --tw-prose-bullets: var(--color-rule-strong);
-  --tw-prose-hr: var(--color-rule);
-  --tw-prose-quotes: var(--color-ink);
-  --tw-prose-quote-borders: var(--color-rule);
-  --tw-prose-captions: var(--color-ink-soft);
-  --tw-prose-code: var(--color-ink);
-  --tw-prose-pre-code: var(--color-ink);
-  --tw-prose-pre-bg: var(--color-surface);
-  --tw-prose-th-borders: var(--color-rule-strong);
-  --tw-prose-td-borders: var(--color-rule);
+    --tw-prose-body: var(--color-ink-soft);
+    --tw-prose-headings: var(--color-ink);
+    --tw-prose-lead: var(--color-ink-soft);
+    --tw-prose-links: var(--color-filament);
+    --tw-prose-bold: var(--color-ink);
+    --tw-prose-counters: var(--color-ink-soft);
+    --tw-prose-bullets: var(--color-rule-strong);
+    --tw-prose-hr: var(--color-rule);
+    --tw-prose-quotes: var(--color-ink);
+    --tw-prose-quote-borders: var(--color-rule);
+    --tw-prose-captions: var(--color-ink-soft);
+    --tw-prose-code: var(--color-ink);
+    --tw-prose-pre-code: var(--color-ink);
+    --tw-prose-pre-bg: var(--color-surface);
+    --tw-prose-th-borders: var(--color-rule-strong);
+    --tw-prose-td-borders: var(--color-rule);
 }
 
 .prose :where(code):not(:where(pre code)) {
-  background: var(--color-surface);
-  padding: 0.14em 0.38em;
-  border-radius: 0.25rem;
-  font-weight: 400;
-  font-size: 0.85em;
+    background: var(--color-surface);
+    padding: 0.14em 0.38em;
+    border-radius: 0.25rem;
+    font-weight: 400;
+    font-size: 0.85em;
 }
 .prose :where(code):not(:where(pre code))::before,
 .prose :where(code):not(:where(pre code))::after {
-  content: "";
+    content: "";
 }
 .prose :where(pre) {
-  border: 1px solid var(--color-rule);
+    border: 1px solid var(--color-rule);
 }
 
 .prose :where(img) {
-  width: 100%;
-  border: 1px solid var(--color-rule);
-  background: #fff;
-  padding: 0.75rem;
+    width: 100%;
+    border: 1px solid var(--color-rule);
+    background: #fff;
+    padding: 0.75rem;
 }
 
 .prose :where(figcaption) {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
 }

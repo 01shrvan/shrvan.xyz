@@ -1,15 +1,6 @@
 ---
 import SiteNav from "@/components/SiteNav.astro";
-import { SITE } from "@/lib/site";
-import { asciiRule } from "@/lib/ascii";
-
-const timeFmt = new Intl.DateTimeFormat("en-GB", {
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-  hour12: false,
-});
-const initialTime = timeFmt.format(new Date());
+import SiteFooter from "@/components/SiteFooter.astro";
 ---
 
 <SiteNav />
@@ -21,51 +12,9 @@ const initialTime = timeFmt.format(new Date());
     <main id="main" class="flex-1">
       <slot />
     </main>
+  </div>
 
-    <footer class="mt-16 border-t border-rule px-gutter py-5">
-      <p class="overflow-hidden whitespace-nowrap text-center font-mono text-[8px] leading-none text-ink-dim" aria-hidden="true">{asciiRule}</p>
-      <div class="data mt-3 flex items-center justify-between gap-4 lowercase text-ink-soft">
-        <span class="shrink-0 text-ink">@{SITE.aka}</span>
-        <span class="hidden truncate sm:block">{SITE.location}</span>
-        <span class="shrink-0">
-          <time data-clock class="text-ink">{initialTime}</time> local
-        </span>
-        <span class="shrink-0">© {new Date().getFullYear()}</span>
-      </div>
-    </footer>
+  <div class="mt-16">
+    <SiteFooter />
   </div>
 </div>
-
-<script is:inline>
-  (() => {
-    const fmt = new Intl.DateTimeFormat("en-GB", {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false,
-    });
-
-    const start = () => {
-      const el = document.querySelector("[data-clock]");
-      if (!el) return;
-
-      const tick = () => {
-        el.textContent = fmt.format(new Date());
-      };
-
-      clearInterval(window.__clock);
-      clearTimeout(window.__clockAlign);
-      tick();
-      window.__clockAlign = setTimeout(() => {
-        tick();
-        window.__clock = setInterval(tick, 1000);
-      }, 1000 - (Date.now() % 1000));
-    };
-
-    document.addEventListener("astro:page-load", start);
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) start();
-    });
-    start();
-  })();
-</script>

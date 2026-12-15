@@ -39,11 +39,13 @@
     const root = document.documentElement;
     const next = root.classList.contains("light") ? "dark" : "light";
 
+    root.classList.add("theme-switching");
     root.classList.toggle("light", next === "light");
     root.classList.toggle("dark", next === "dark");
+    window.setTimeout(() => root.classList.remove("theme-switching"), 620);
 
     try {
-      localStorage.setItem("theme", next);
+      sessionStorage.setItem("theme", next);
     } catch {
     }
   });

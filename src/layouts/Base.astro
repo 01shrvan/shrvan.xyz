@@ -66,10 +66,14 @@ const ogImage = new URL(image, Astro.site);
 
     <script is:inline>
       (() => {
+        try {
+          history.scrollRestoration = "manual";
+        } catch {
+        }
         const apply = (root) => {
           let saved = null;
           try {
-            saved = localStorage.getItem("theme");
+            saved = sessionStorage.getItem("theme");
           } catch {
           }
           const hour = new Date().getHours();
@@ -79,6 +83,13 @@ const ogImage = new URL(image, Astro.site);
         };
 
         apply(document.documentElement);
+        setInterval(() => {
+          try {
+            if (!sessionStorage.getItem("theme")) apply(document.documentElement);
+          } catch {
+            apply(document.documentElement);
+          }
+        }, 60000);
 
         if (window.__themeBound) return;
         window.__themeBound = true;
