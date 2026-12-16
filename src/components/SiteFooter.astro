@@ -39,7 +39,7 @@ const quote = quotes[dayOfYear % quotes.length];
 ---
 
 <footer class="site-footer relative text-ink">
-    <div class="mx-auto w-full max-w-sheet px-gutter pb-28 pt-16">
+    <div class="relative mx-auto w-full max-w-sheet px-gutter pb-28 pt-16">
         <p class="text-center text-step-1 leading-snug">{quote.text}</p>
         <p
             class="mt-2 text-center text-step--1 italic text-ink-soft underline underline-offset-4"
@@ -48,20 +48,18 @@ const quote = quotes[dayOfYear % quotes.length];
         </p>
 
         <div class="sign-wrap mt-10 flex flex-col items-center" aria-hidden="true">
-            <svg
-                viewBox="0 0 320 120"
-                class="sign-svg w-[min(20rem,80vw)] -rotate-2"
-                role="img"
-                aria-label="astra"
-            >
-                <text x="50%" y="84" text-anchor="middle" class="sign-text"
-                    ><tspan class="sign-letter" style="--d:0s">a</tspan
-                    ><tspan class="sign-letter" style="--d:.38s">s</tspan
-                    ><tspan class="sign-letter" style="--d:.76s">t</tspan
-                    ><tspan class="sign-letter" style="--d:1.14s">r</tspan
-                    ><tspan class="sign-letter" style="--d:1.52s">a</tspan></text
+            <div class="sign-reveal">
+                <svg
+                    viewBox="0 0 320 120"
+                    class="sign-svg w-[min(20rem,80vw)] -rotate-2"
+                    role="img"
+                    aria-label="astra"
                 >
-            </svg>
+                    <text x="50%" y="84" text-anchor="middle" class="sign-text"
+                        >astra</text
+                    >
+                </svg>
+            </div>
             <svg
                 viewBox="0 0 160 14"
                 class="-mt-4 h-3.5 w-44 -rotate-1 text-filament"
@@ -81,78 +79,62 @@ const quote = quotes[dayOfYear % quotes.length];
 </footer>
 
 <style>
-    .site-footer {
-        background:
-            radial-gradient(
-                55% 45% at 50% 0%,
-                color-mix(in oklch, var(--color-filament) 15%, transparent),
-                transparent 72%
-            ),
-            radial-gradient(
-                38% 32% at 88% 82%,
-                color-mix(in oklch, var(--color-filament) 9%, transparent),
-                transparent 70%
-            ),
-            radial-gradient(
-                34% 30% at 10% 88%,
-                color-mix(in oklch, var(--color-ink) 7%, transparent),
-                transparent 70%
-            );
+    .site-footer::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            65% 55% at 50% 0%,
+            color-mix(in oklch, var(--color-filament) 14%, transparent),
+            transparent 70%
+        );
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            transparent 0,
+            black 32%,
+            black 78%,
+            transparent 100%
+        );
+        mask-image: linear-gradient(
+            to bottom,
+            transparent 0,
+            black 32%,
+            black 78%,
+            transparent 100%
+        );
+        pointer-events: none;
     }
     .sign-text {
         font-family: var(--font-hand);
-        font-size: 88px;
+        font-size: 92px;
         fill: var(--color-filament);
-        stroke: var(--color-filament);
     }
-    .sign-armed .sign-letter {
-        fill: transparent;
-        stroke-dasharray: 260;
-        stroke-dashoffset: 260;
+    .sign-armed .sign-reveal {
+        clip-path: inset(-25% 100% -25% 0);
+    }
+    .sign-armed.signing .sign-reveal {
+        clip-path: inset(-25% 0 -25% 0);
+        transition: clip-path 1.6s cubic-bezier(0.45, 0, 0.3, 1);
     }
     .sign-armed .sign-line {
         stroke-dasharray: 100;
         stroke-dashoffset: 100;
     }
-    .sign-armed.signing .sign-letter {
-        animation: sign-write 0.55s ease forwards;
-        animation-delay: var(--d, 0s);
-    }
     .sign-armed.signing .sign-line {
-        animation: sign-line 0.8s ease 2s forwards;
-    }
-    @keyframes sign-write {
-        0% {
-            stroke-dashoffset: 260;
-            fill: transparent;
-        }
-        70% {
-            stroke-dashoffset: 0;
-            fill: transparent;
-        }
-        100% {
-            stroke-dashoffset: 0;
-            fill: var(--color-filament);
-        }
-    }
-    @keyframes sign-line {
-        to {
-            stroke-dashoffset: 0;
-        }
+        stroke-dashoffset: 0;
+        transition: stroke-dashoffset 0.7s ease 1.35s;
     }
     @media (prefers-reduced-motion: reduce) {
-        .sign-armed .sign-letter {
-            stroke-dasharray: none;
-            stroke-dashoffset: 0;
-            fill: var(--color-filament);
+        .sign-armed .sign-reveal {
+            clip-path: none;
         }
         .sign-armed .sign-line {
             stroke-dasharray: none;
             stroke-dashoffset: 0;
         }
-        .sign-armed.signing .sign-letter,
+        .sign-armed.signing .sign-reveal,
         .sign-armed.signing .sign-line {
-            animation: none;
+            transition: none;
         }
     }
 </style>

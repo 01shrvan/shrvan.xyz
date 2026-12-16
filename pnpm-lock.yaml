@@ -20,6 +20,9 @@ importers:
       '@fontsource-variable/caveat':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource-variable/dancing-script':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/geist-mono':
         specifier: ^5.3.1
         version: 5.3.1
@@ -543,6 +546,9 @@ packages:
 
   '@fontsource-variable/caveat@5.3.1':
     resolution: {integrity: sha512-8fgFbsdZ9haWtTiHyBpojgjfTp+fKiy6zJYS7dLCFS9eY5gm+qbmBk/+u4V0OhfXHR3mokwuyOq5NLqG88rVHA==}
+
+  '@fontsource-variable/dancing-script@5.3.1':
+    resolution: {integrity: sha512-Wj3FWbIH+Dxi4hjvXVgHaBNJjw1TcDaaGH2yBlhR7SeqYwCLtz//tZBusS9oESNj5yVveq3aZQ68V0LghjLVZw==}
 
   '@fontsource-variable/geist-mono@5.3.1':
     resolution: {integrity: sha512-v56FPkAweNYp/9XlfU2pTs+8nDAKDuP8VGyXty/95BDJjEuGftAY7sWQ58C7iQF2MXM4rL2zGlpzPDIEGJWebw==}
@@ -3129,6 +3135,8 @@ snapshots:
     optional: true
 
   '@fontsource-variable/caveat@5.3.1': {}
+
+  '@fontsource-variable/dancing-script@5.3.1': {}
 
   '@fontsource-variable/geist-mono@5.3.1': {}
 
