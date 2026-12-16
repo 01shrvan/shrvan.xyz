@@ -17,9 +17,6 @@ importers:
       '@astrojs/sitemap':
         specifier: ^3.7.3
         version: 3.7.3
-      '@fontsource-variable/caveat':
-        specifier: ^5.3.1
-        version: 5.3.1
       '@fontsource-variable/dancing-script':
         specifier: ^5.3.1
         version: 5.3.1
@@ -543,9 +540,6 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
-
-  '@fontsource-variable/caveat@5.3.1':
-    resolution: {integrity: sha512-8fgFbsdZ9haWtTiHyBpojgjfTp+fKiy6zJYS7dLCFS9eY5gm+qbmBk/+u4V0OhfXHR3mokwuyOq5NLqG88rVHA==}
 
   '@fontsource-variable/dancing-script@5.3.1':
     resolution: {integrity: sha512-Wj3FWbIH+Dxi4hjvXVgHaBNJjw1TcDaaGH2yBlhR7SeqYwCLtz//tZBusS9oESNj5yVveq3aZQ68V0LghjLVZw==}
@@ -3133,8 +3127,6 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
-
-  '@fontsource-variable/caveat@5.3.1': {}
 
   '@fontsource-variable/dancing-script@5.3.1': {}
 

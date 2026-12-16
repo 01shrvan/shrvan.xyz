@@ -3,63 +3,81 @@ import { SITE } from "@/lib/site";
 
 const quotes = [
     {
-        text: "it is by logic that we prove, but by intuition that we create.",
-        attr: "~Pranav Mistry",
+        text: "romanticize your life. delulu is the solulu until the plan works.",
+        attr: "~the internet",
     },
     {
-        text: "simplicity is the ultimate sophistication.",
-        attr: "~Leonardo da Vinci",
+        text: "nobody cares about your excuses. lock in or get left behind.",
+        attr: "~the internet",
     },
     {
-        text: "make it work, make it right, make it fast.",
-        attr: "~Kent Beck",
+        text: "your future self is watching you right now through memories.",
+        attr: "~the internet",
     },
     {
-        text: "the best way to predict the future is to invent it.",
-        attr: "~Alan Kay",
+        text: "do it scared. do it broke. just do it anyway.",
+        attr: "~the internet",
     },
     {
-        text: "first, solve the problem. then, write the code.",
-        attr: "~John Johnson",
+        text: "you are one decision away from a completely different life.",
+        attr: "~the internet",
     },
     {
-        text: "logic proves it, intuition ships it.",
-        attr: "~shrvan benke",
+        text: "the grind is embarrassing until it works. then it is inspiring.",
+        attr: "~the internet",
+    },
+    {
+        text: "touch grass, then go touch the code.",
+        attr: "~the internet",
+    },
+    {
+        text: "lowkey life rewards delusional consistency.",
+        attr: "~the group chat",
+    },
+    {
+        text: "discipline felt boring until the results started showing off.",
+        attr: "~astra",
+    },
+    {
+        text: "be so good they cannot ignore those 2am tabs anymore.",
+        attr: "~astra",
+    },
+    {
+        text: "your potential is doing pushups. put it to work.",
+        attr: "~astra",
+    },
+    {
+        text: "ship first. the tutorial era is over, the build era is now.",
+        attr: "~astra",
     },
 ];
 
-const dayStart = new Date();
-dayStart.setHours(0, 0, 0, 0);
-const dayOfYear = Math.floor(
-    (dayStart.getTime() -
-        new Date(dayStart.getFullYear(), 0, 0).getTime()) /
-        86400000,
-);
-const quote = quotes[dayOfYear % quotes.length];
+const quote = quotes[0];
 ---
 
 <footer class="site-footer relative text-ink">
     <div class="relative mx-auto w-full max-w-sheet px-gutter pb-28 pt-16">
-        <p class="text-center text-step-1 leading-snug">{quote.text}</p>
+        <p class="text-center text-step-1 leading-snug" data-quote-text>
+            {quote.text}
+        </p>
         <p
             class="mt-2 text-center text-step--1 italic text-ink-soft underline underline-offset-4"
+            data-quote-attr
         >
             {quote.attr}
         </p>
 
         <div class="sign-wrap mt-10 flex flex-col items-center" aria-hidden="true">
-            <div class="sign-reveal">
-                <svg
-                    viewBox="0 0 320 120"
-                    class="sign-svg w-[min(20rem,80vw)] -rotate-2"
-                    role="img"
-                    aria-label="astra"
-                >
-                    <text x="50%" y="84" text-anchor="middle" class="sign-text"
-                        >astra</text
-                    >
-                </svg>
-            </div>
+            <div
+                class="sign-word -rotate-2 font-hand text-[clamp(3.5rem,12vw,7rem)] leading-none text-filament"
+                role="img"
+                aria-label="astra"
+                ><span class="sign-ch" style="--d:0s">a</span
+                ><span class="sign-ch" style="--d:.28s">s</span
+                ><span class="sign-ch" style="--d:.56s">t</span
+                ><span class="sign-ch" style="--d:.84s">r</span
+                ><span class="sign-ch" style="--d:1.12s">a</span></div
+            >
             <svg
                 viewBox="0 0 160 14"
                 class="-mt-4 h-3.5 w-44 -rotate-1 text-filament"
@@ -79,42 +97,29 @@ const quote = quotes[dayOfYear % quotes.length];
 </footer>
 
 <style>
+    .site-footer {
+        margin-top: -7.5rem;
+        padding-top: 7.5rem;
+    }
     .site-footer::before {
         content: "";
         position: absolute;
         inset: 0;
         background: radial-gradient(
-            65% 55% at 50% 0%,
-            color-mix(in oklch, var(--color-filament) 14%, transparent),
-            transparent 70%
-        );
-        -webkit-mask-image: linear-gradient(
-            to bottom,
-            transparent 0,
-            black 32%,
-            black 78%,
-            transparent 100%
-        );
-        mask-image: linear-gradient(
-            to bottom,
-            transparent 0,
-            black 32%,
-            black 78%,
-            transparent 100%
+            ellipse 80% 60% at 50% 45%,
+            color-mix(in oklch, var(--color-filament) 16%, transparent) 0%,
+            color-mix(in oklch, var(--color-filament) 6%, transparent) 48%,
+            transparent 74%
         );
         pointer-events: none;
     }
-    .sign-text {
-        font-family: var(--font-hand);
-        font-size: 92px;
-        fill: var(--color-filament);
+    .sign-armed .sign-ch {
+        opacity: 0;
     }
-    .sign-armed .sign-reveal {
-        clip-path: inset(-25% 100% -25% 0);
-    }
-    .sign-armed.signing .sign-reveal {
-        clip-path: inset(-25% 0 -25% 0);
-        transition: clip-path 1.6s cubic-bezier(0.45, 0, 0.3, 1);
+    .sign-armed.signing .sign-ch {
+        opacity: 1;
+        transition: opacity 0.15s ease;
+        transition-delay: var(--d, 0s);
     }
     .sign-armed .sign-line {
         stroke-dasharray: 100;
@@ -122,24 +127,36 @@ const quote = quotes[dayOfYear % quotes.length];
     }
     .sign-armed.signing .sign-line {
         stroke-dashoffset: 0;
-        transition: stroke-dashoffset 0.7s ease 1.35s;
+        transition: stroke-dashoffset 0.7s ease 1.45s;
     }
     @media (prefers-reduced-motion: reduce) {
-        .sign-armed .sign-reveal {
-            clip-path: none;
+        .sign-armed .sign-ch {
+            opacity: 1;
         }
         .sign-armed .sign-line {
             stroke-dasharray: none;
             stroke-dashoffset: 0;
         }
-        .sign-armed.signing .sign-reveal,
+        .sign-armed.signing .sign-ch,
         .sign-armed.signing .sign-line {
             transition: none;
         }
     }
 </style>
 
-<script>
+<script define:vars={{ quotes }}>
+    const quoteText = document.querySelector("[data-quote-text]");
+    const quoteAttr = document.querySelector("[data-quote-attr]");
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    const dayOfYear = Math.floor(
+        (now.getTime() - new Date(now.getFullYear(), 0, 0).getTime()) /
+            86400000,
+    );
+    const daily = quotes[dayOfYear % quotes.length];
+    if (quoteText) quoteText.textContent = daily.text;
+    if (quoteAttr) quoteAttr.textContent = daily.attr;
+
     const sign = document.querySelector<HTMLElement>(".sign-wrap");
     if (sign) {
         sign.classList.add("sign-armed");
