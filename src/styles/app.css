@@ -106,11 +106,12 @@
             color 600ms ease;
     }
 
-    html.theme-switching *,
-    html.theme-switching *::before,
-    html.theme-switching *::after ::selection {
-        background: var(--color-filament);
-        color: var(--color-ground);
+    html.theme-switching body,
+    html.theme-switching body * {
+        transition:
+            background-color 320ms ease,
+            border-color 320ms ease,
+            color 320ms ease;
     }
 
     :focus-visible {

@@ -2,20 +2,20 @@
 import Sticker from "@/components/Sticker.astro";
 
 interface Props {
-  title: string;
-  lede: string;
-  sticker?: string;
-  tone?: "filament" | "moss" | "sky" | "rose" | "gold";
+    title: string;
+    lede: string;
+    sticker?: string;
+    tone?: "filament" | "moss" | "sky" | "rose" | "gold";
 }
 const { title, lede, sticker, tone = "filament" } = Astro.props;
 ---
 
 <section class="px-gutter pt-12">
-  <div class="flex items-center gap-3">
-    <h1 class="display anim-lift text-display-sm">{title}</h1>
-    {sticker && <Sticker id={sticker} tone={tone} size={34} rotate={-6} />}
-  </div>
-  <p class="anim-lift mt-2 max-w-measure text-ink-soft [animation-delay:100ms]">
-    {lede}
-  </p>
+    <div class="flex items-center gap-3">
+        <h1 class="display anim-lift text-display-sm">{title}</h1>
+        {sticker && <Sticker id={sticker} tone={tone} size={34} rotate={-6} />}
+    </div>
+    <p class="anim-lift mt-2 max-w-measure text-ink-soft [animation-delay:100ms]">
+        {lede}
+    </p>
 </section>
