@@ -38,7 +38,7 @@ const dayOfYear = Math.floor(
 const quote = quotes[dayOfYear % quotes.length];
 ---
 
-<footer class="relative text-ink">
+<footer class="site-footer relative text-ink">
     <div class="mx-auto w-full max-w-sheet px-gutter pb-28 pt-16">
         <p class="text-center text-step-1 leading-snug">{quote.text}</p>
         <p
@@ -54,11 +54,12 @@ const quote = quotes[dayOfYear % quotes.length];
                 role="img"
                 aria-label="astra"
             >
-                <text
-                    x="50%"
-                    y="84"
-                    text-anchor="middle"
-                    class="sign-text">astra</text
+                <text x="50%" y="84" text-anchor="middle" class="sign-text"
+                    ><tspan class="sign-letter" style="--d:0s">a</tspan
+                    ><tspan class="sign-letter" style="--d:.38s">s</tspan
+                    ><tspan class="sign-letter" style="--d:.76s">t</tspan
+                    ><tspan class="sign-letter" style="--d:1.14s">r</tspan
+                    ><tspan class="sign-letter" style="--d:1.52s">a</tspan></text
                 >
             </svg>
             <svg
@@ -80,33 +81,52 @@ const quote = quotes[dayOfYear % quotes.length];
 </footer>
 
 <style>
+    .site-footer {
+        background:
+            radial-gradient(
+                55% 45% at 50% 0%,
+                color-mix(in oklch, var(--color-filament) 15%, transparent),
+                transparent 72%
+            ),
+            radial-gradient(
+                38% 32% at 88% 82%,
+                color-mix(in oklch, var(--color-filament) 9%, transparent),
+                transparent 70%
+            ),
+            radial-gradient(
+                34% 30% at 10% 88%,
+                color-mix(in oklch, var(--color-ink) 7%, transparent),
+                transparent 70%
+            );
+    }
     .sign-text {
         font-family: var(--font-hand);
         font-size: 88px;
         fill: var(--color-filament);
         stroke: var(--color-filament);
     }
-    .sign-armed .sign-text {
+    .sign-armed .sign-letter {
         fill: transparent;
-        stroke-dasharray: 340;
-        stroke-dashoffset: 340;
+        stroke-dasharray: 260;
+        stroke-dashoffset: 260;
     }
     .sign-armed .sign-line {
         stroke-dasharray: 100;
         stroke-dashoffset: 100;
     }
-    .sign-armed.signing .sign-text {
-        animation: sign-write 2.1s ease forwards;
+    .sign-armed.signing .sign-letter {
+        animation: sign-write 0.55s ease forwards;
+        animation-delay: var(--d, 0s);
     }
     .sign-armed.signing .sign-line {
-        animation: sign-line 0.9s ease 1.55s forwards;
+        animation: sign-line 0.8s ease 2s forwards;
     }
     @keyframes sign-write {
         0% {
-            stroke-dashoffset: 340;
+            stroke-dashoffset: 260;
             fill: transparent;
         }
-        72% {
+        70% {
             stroke-dashoffset: 0;
             fill: transparent;
         }
@@ -121,7 +141,7 @@ const quote = quotes[dayOfYear % quotes.length];
         }
     }
     @media (prefers-reduced-motion: reduce) {
-        .sign-armed .sign-text {
+        .sign-armed .sign-letter {
             stroke-dasharray: none;
             stroke-dashoffset: 0;
             fill: var(--color-filament);
@@ -130,7 +150,7 @@ const quote = quotes[dayOfYear % quotes.length];
             stroke-dasharray: none;
             stroke-dashoffset: 0;
         }
-        .sign-armed.signing .sign-text,
+        .sign-armed.signing .sign-letter,
         .sign-armed.signing .sign-line {
             animation: none;
         }
