@@ -30,66 +30,74 @@ const isActive = (href: string) =>
 
 <div class="pointer-events-none fixed inset-x-0 bottom-3 z-50 px-3" data-site-nav>
   <div class="flex justify-center">
-    <div class="relative">
-      <nav
-        aria-label="Primary"
-        class="pointer-events-auto relative flex items-center gap-1 rounded-full border border-rule/60 bg-ground/75 p-1 backdrop-blur-sm"
-        data-nav-pill
-      >
-        <span
-          class="absolute left-0 top-1/2 size-10 rounded-full bg-surface opacity-0 [transform:translateY(-50%)] [transition:transform_380ms_cubic-bezier(.3,1.35,.35,1),opacity_180ms_ease]"
-          data-nav-hover
-          aria-hidden="true"></span>
-        <span
-          class="absolute left-0 top-1/2 size-10 bg-filament [border-radius:55%_45%_48%_52%/50%_55%_45%_50%] [transform:translateY(-50%)] [transition:transform_380ms_cubic-bezier(.3,1.35,.35,1)]"
-          data-nav-ind
-          aria-hidden="true"></span>
-        {
-          links.map(({ href, label, icon }) => (
-            <a
-              href={href}
-              aria-label={label}
-              aria-current={isActive(href) ? "page" : undefined}
-              data-nav-link
-              data-label={label}
-              data-active={isActive(href) ? "true" : undefined}
-              class="nav-link relative z-10 grid size-10 place-items-center rounded-full text-ink-soft transition-colors duration-200 active:scale-95"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="size-[18px]"
-                aria-hidden="true"
-                set:html={icon}
-              />
-            </a>
-          ))
-        }
-        <span class="mx-1 h-4 w-px bg-rule" aria-hidden="true"></span>
-        <span class="grid size-8 place-items-center rounded-full text-ink-soft transition-colors duration-200 hover:bg-surface hover:text-filament [&_[data-theme-toggle]]:size-full [&_[data-theme-toggle]]:rounded-full">
-          <ThemeToggle />
-        </span>
-      </nav>
-    </div>
+    <nav
+      aria-label="Primary"
+      class="pointer-events-auto relative flex items-center gap-1 rounded-full border border-rule/60 bg-ground/75 p-1 backdrop-blur-sm"
+      data-nav-pill
+    >
+      <span
+        class="absolute left-0 top-1/2 size-10 rounded-full bg-surface opacity-0 [transform:translateY(-50%)] [transition:transform_320ms_cubic-bezier(.3,1.35,.35,1),opacity_180ms_ease]"
+        data-nav-hover
+        aria-hidden="true"></span>
+      {
+        links.map(({ href, label, icon }) => (
+          <a
+            href={href}
+            aria-label={label}
+            aria-current={isActive(href) ? "page" : undefined}
+            data-nav-link
+            data-active={isActive(href) ? "true" : undefined}
+            class:list={[
+              "nav-link relative z-10 grid size-10 place-items-center rounded-full transition-colors duration-200 active:scale-95",
+              isActive(href) ? "text-ground" : "text-ink-soft",
+            ]}
+          >
+            {isActive(href) && (
+              <span class="nav-active-blob" aria-hidden="true" />
+            )}
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="relative z-10 size-[18px]"
+              aria-hidden="true"
+              set:html={icon}
+            />
+          </a>
+        ))
+      }
+      <span class="mx-1 h-4 w-px bg-rule" aria-hidden="true"></span>
+      <span class="grid size-8 place-items-center rounded-full text-ink-soft transition-colors duration-200 hover:bg-surface hover:text-filament [&_[data-theme-toggle]]:size-full [&_[data-theme-toggle]]:rounded-full">
+        <ThemeToggle />
+      </span>
+    </nav>
   </div>
 </div>
 
 <style>
-  .nav-link.is-on {
-    color: var(--color-ground);
-  }
-  .nav-link:hover {
+  .nav-link:not([data-active="true"]):hover {
     color: var(--color-ink);
   }
-  .nav-link.is-on:hover {
-    color: var(--color-ground);
+  .nav-active-blob {
+    position: absolute;
+    inset: 0;
+    background: var(--color-filament);
+    border-radius: 55% 45% 48% 52% / 50% 55% 45% 50%;
+    animation: nav-in 480ms cubic-bezier(0.3, 1.35, 0.35, 1) both;
+  }
+  @keyframes nav-in {
+    from {
+      transform: translateX(-12px) rotate(-5deg);
+      opacity: 0.4;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    [data-nav-ind],
+    .nav-active-blob {
+      animation: none;
+    }
     [data-nav-hover] {
       transition: none;
     }
@@ -97,20 +105,10 @@ const isActive = (href: string) =>
 </style>
 
 <script>
-  const pill = document.querySelector<HTMLElement>("[data-nav-pill]");
-  const ind = document.querySelector<HTMLElement>("[data-nav-ind]");
   const hov = document.querySelector<HTMLElement>("[data-nav-hover]");
   const links = Array.from(
     document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"),
   );
-  const active =
-    links.find((l) => l.dataset.active === "true") ?? links[0];
-  active?.classList.add("is-on");
-
-  function placeActive() {
-    if (!ind || !active) return;
-    ind.style.transform = `translate(${active.offsetLeft}px, -50%) rotate(-2deg)`;
-  }
 
   function showHover(link: HTMLAnchorElement) {
     if (!hov) return;
@@ -120,22 +118,12 @@ const isActive = (href: string) =>
 
   function clearHover() {
     if (hov) hov.style.opacity = "0";
-    placeActive();
   }
 
-  if (pill && ind && active) {
-    ind.style.transition = "none";
-    placeActive();
-    requestAnimationFrame(() => {
-      ind.style.transition = "";
-    });
-    for (const link of links) {
-      link.addEventListener("mouseenter", () => showHover(link));
-      link.addEventListener("focus", () => showHover(link));
-      link.addEventListener("mouseleave", clearHover);
-      link.addEventListener("blur", clearHover);
-    }
-    pill.addEventListener("mouseleave", clearHover);
-    window.addEventListener("resize", clearHover);
+  for (const link of links) {
+    link.addEventListener("mouseenter", () => showHover(link));
+    link.addEventListener("focus", () => showHover(link));
+    link.addEventListener("mouseleave", clearHover);
+    link.addEventListener("blur", clearHover);
   }
 </script>
