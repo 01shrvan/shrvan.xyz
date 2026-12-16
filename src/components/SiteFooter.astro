@@ -47,11 +47,111 @@ const quote = quotes[dayOfYear % quotes.length];
             {quote.attr}
         </p>
 
-        <div
-            class="font-hand mt-10 -rotate-2 text-center text-[clamp(4rem,12vw,8rem)] leading-none text-filament"
-            aria-hidden="true"
-        >
-            @{SITE.aka}
+        <div class="sign-wrap mt-10 flex flex-col items-center" aria-hidden="true">
+            <svg
+                viewBox="0 0 320 120"
+                class="sign-svg w-[min(20rem,80vw)] -rotate-2"
+                role="img"
+                aria-label="astra"
+            >
+                <text
+                    x="50%"
+                    y="84"
+                    text-anchor="middle"
+                    class="sign-text">astra</text
+                >
+            </svg>
+            <svg
+                viewBox="0 0 160 14"
+                class="-mt-4 h-3.5 w-44 -rotate-1 text-filament"
+                fill="none"
+                aria-hidden="true"
+            >
+                <path
+                    class="sign-line"
+                    pathLength="100"
+                    d="M3 9C35 3 70 12 105 6c18-3 34-2 52-4"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"></path>
+            </svg>
         </div>
     </div>
 </footer>
+
+<style>
+    .sign-text {
+        font-family: var(--font-hand);
+        font-size: 88px;
+        fill: var(--color-filament);
+        stroke: var(--color-filament);
+    }
+    .sign-armed .sign-text {
+        fill: transparent;
+        stroke-dasharray: 340;
+        stroke-dashoffset: 340;
+    }
+    .sign-armed .sign-line {
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+    }
+    .sign-armed.signing .sign-text {
+        animation: sign-write 2.1s ease forwards;
+    }
+    .sign-armed.signing .sign-line {
+        animation: sign-line 0.9s ease 1.55s forwards;
+    }
+    @keyframes sign-write {
+        0% {
+            stroke-dashoffset: 340;
+            fill: transparent;
+        }
+        72% {
+            stroke-dashoffset: 0;
+            fill: transparent;
+        }
+        100% {
+            stroke-dashoffset: 0;
+            fill: var(--color-filament);
+        }
+    }
+    @keyframes sign-line {
+        to {
+            stroke-dashoffset: 0;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .sign-armed .sign-text {
+            stroke-dasharray: none;
+            stroke-dashoffset: 0;
+            fill: var(--color-filament);
+        }
+        .sign-armed .sign-line {
+            stroke-dasharray: none;
+            stroke-dashoffset: 0;
+        }
+        .sign-armed.signing .sign-text,
+        .sign-armed.signing .sign-line {
+            animation: none;
+        }
+    }
+</style>
+
+<script>
+    const sign = document.querySelector<HTMLElement>(".sign-wrap");
+    if (sign) {
+        sign.classList.add("sign-armed");
+        const io = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (entry.isIntersecting) {
+                        sign.classList.add("signing");
+                        io.disconnect();
+                    }
+                }
+            },
+            { threshold: 0.35 },
+        );
+        io.observe(sign);
+    }
+</script>
