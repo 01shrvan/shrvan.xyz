@@ -24,17 +24,14 @@ function cssColor(varName: string, fallback: string) {
 }
 
 export default function DitherBand() {
-  const [colors, setColors] = useState({ back: "", front: "" });
+  const [front, setFront] = useState("");
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [speed, setSpeed] = useState(0.1);
 
   useEffect(() => {
     const read = () => {
-      setColors({
-        back: cssColor("--color-ground", "#301c2a"),
-        front: cssColor("--color-filament", "#d66a4a"),
-      });
+      setFront(cssColor("--color-filament", "#d66a4a"));
       setReady(true);
     };
     read();
@@ -61,10 +58,8 @@ export default function DitherBand() {
         aria-hidden="true"
         className="absolute inset-0"
         style={{
-          backgroundColor: "var(--color-ground)",
-          backgroundImage:
-            "radial-gradient(circle, var(--color-filament) 1.6px, transparent 1.8px)",
-          backgroundSize: "7px 7px",
+          background:
+            "linear-gradient(to bottom, var(--color-filament) 0%, color-mix(in oklch, var(--color-filament) 55%, var(--color-ground)) 58%, var(--color-ground) 100%)",
         }}
       />
     );
@@ -74,8 +69,8 @@ export default function DitherBand() {
     <Dithering
       className="absolute inset-0 h-full w-full"
       fit="cover"
-      colorBack={colors.back}
-      colorFront={colors.front}
+      colorBack="#00000000"
+      colorFront={front}
       shape="wave"
       type="8x8"
       pxSize={3}
