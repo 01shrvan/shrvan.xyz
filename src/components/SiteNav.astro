@@ -3,41 +3,139 @@ import ThemeToggle from "@/components/ThemeToggle.astro";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const links = [
-  { href: "/", label: "intro" },
-  { href: "/works", label: "work" },
-  { href: "/writings", label: "writing" },
-  { href: "/connect", label: "connect" },
+  {
+    href: "/",
+    label: "intro",
+    icon: '<path d="M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/>',
+  },
+  {
+    href: "/works",
+    label: "work",
+    icon: '<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3.5 13h17"/>',
+  },
+  {
+    href: "/writings",
+    label: "writing",
+    icon: '<path d="M5 6h14M5 10h10M5 14h14M5 18h7"/>',
+  },
+  {
+    href: "/connect",
+    label: "connect",
+    icon: '<path d="M21 3 10.5 13.5"/><path d="M21 3l-6.8 18-3.7-7.5L3 9.8z"/>',
+  },
 ];
 const isActive = (href: string) =>
   href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
 ---
 
-<div class="pointer-events-none fixed inset-x-0 top-3 z-50 px-3" data-site-nav>
+<div class="pointer-events-none fixed inset-x-0 bottom-3 z-50 px-3" data-site-nav>
   <div class="flex justify-center">
-    <nav
-      aria-label="Primary"
-      class="pointer-events-auto flex items-center gap-1 rounded-full border border-rule/60 bg-ground/75 p-1 backdrop-blur-sm"
-    >
-      {
-        links.map(({ href, label }) => (
-          <a
-            href={href}
-            aria-current={isActive(href) ? "page" : undefined}
-            class:list={[
-              "rounded-full px-3.5 py-1.5 text-step--1 leading-none transition-all duration-200 active:scale-95",
-              isActive(href)
-                ? "bg-ink font-medium text-ground"
-                : "text-ink-soft hover:bg-surface hover:text-ink",
-            ]}
-          >
-            {label}
-          </a>
-        ))
-      }
-      <span class="mx-1 h-4 w-px bg-rule" aria-hidden="true"></span>
-      <span class="grid size-8 place-items-center rounded-full text-ink-soft transition-colors duration-200 hover:bg-surface hover:text-filament [&_[data-theme-toggle]]:size-full [&_[data-theme-toggle]]:rounded-full">
-        <ThemeToggle />
-      </span>
-    </nav>
+    <div class="relative">
+      <nav
+        aria-label="Primary"
+        class="pointer-events-auto relative flex items-center gap-1 rounded-full border border-rule/60 bg-ground/75 p-1 backdrop-blur-sm"
+        data-nav-pill
+      >
+        <span
+          class="absolute left-0 top-1/2 size-10 rounded-full bg-surface opacity-0 [transform:translateY(-50%)] [transition:transform_380ms_cubic-bezier(.3,1.35,.35,1),opacity_180ms_ease]"
+          data-nav-hover
+          aria-hidden="true"></span>
+        <span
+          class="absolute left-0 top-1/2 size-10 bg-filament [border-radius:55%_45%_48%_52%/50%_55%_45%_50%] [transform:translateY(-50%)] [transition:transform_380ms_cubic-bezier(.3,1.35,.35,1)]"
+          data-nav-ind
+          aria-hidden="true"></span>
+        {
+          links.map(({ href, label, icon }) => (
+            <a
+              href={href}
+              aria-label={label}
+              aria-current={isActive(href) ? "page" : undefined}
+              data-nav-link
+              data-label={label}
+              data-active={isActive(href) ? "true" : undefined}
+              class="nav-link relative z-10 grid size-10 place-items-center rounded-full text-ink-soft transition-colors duration-200 active:scale-95"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-[18px]"
+                aria-hidden="true"
+                set:html={icon}
+              />
+            </a>
+          ))
+        }
+        <span class="mx-1 h-4 w-px bg-rule" aria-hidden="true"></span>
+        <span class="grid size-8 place-items-center rounded-full text-ink-soft transition-colors duration-200 hover:bg-surface hover:text-filament [&_[data-theme-toggle]]:size-full [&_[data-theme-toggle]]:rounded-full">
+          <ThemeToggle />
+        </span>
+      </nav>
+    </div>
   </div>
 </div>
+
+<style>
+  .nav-link.is-on {
+    color: var(--color-ground);
+  }
+  .nav-link:hover {
+    color: var(--color-ink);
+  }
+  .nav-link.is-on:hover {
+    color: var(--color-ground);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-nav-ind],
+    [data-nav-hover] {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const pill = document.querySelector<HTMLElement>("[data-nav-pill]");
+  const ind = document.querySelector<HTMLElement>("[data-nav-ind]");
+  const hov = document.querySelector<HTMLElement>("[data-nav-hover]");
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"),
+  );
+  const active =
+    links.find((l) => l.dataset.active === "true") ?? links[0];
+  active?.classList.add("is-on");
+
+  function placeActive() {
+    if (!ind || !active) return;
+    ind.style.transform = `translate(${active.offsetLeft}px, -50%) rotate(-2deg)`;
+  }
+
+  function showHover(link: HTMLAnchorElement) {
+    if (!hov) return;
+    hov.style.transform = `translate(${link.offsetLeft}px, -50%)`;
+    hov.style.opacity = "1";
+  }
+
+  function clearHover() {
+    if (hov) hov.style.opacity = "0";
+    placeActive();
+  }
+
+  if (pill && ind && active) {
+    ind.style.transition = "none";
+    placeActive();
+    requestAnimationFrame(() => {
+      ind.style.transition = "";
+    });
+    for (const link of links) {
+      link.addEventListener("mouseenter", () => showHover(link));
+      link.addEventListener("focus", () => showHover(link));
+      link.addEventListener("mouseleave", clearHover);
+      link.addEventListener("blur", clearHover);
+    }
+    pill.addEventListener("mouseleave", clearHover);
+    window.addEventListener("resize", clearHover);
+  }
+</script>

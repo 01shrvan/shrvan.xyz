@@ -1,52 +1,50 @@
 ---
-import { NAV, SITE } from "@/lib/site";
-import Sticker from "@/components/Sticker.astro";
+import { NAV, SITE, SOCIALS } from "@/lib/site";
+
+const xHref = SOCIALS.find((s) => s.label === "x")?.href ?? "https://x.com/01shrvan";
 ---
 
 <footer class="relative">
-    <div class="mx-auto w-full max-w-sheet px-gutter pb-24 pt-12">
-        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-rule pt-5">
+    <div class="mx-auto w-full max-w-sheet px-gutter pb-28 pt-10">
+        <div
+            class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-rule pt-5"
+        >
             <span class="data lowercase text-ink-soft">
-                © {new Date().getFullYear()} {SITE.name} · @{SITE.aka}
+                © {new Date().getFullYear()} {SITE.name} ·
+                <a
+                    href={xHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="transition-colors duration-200 hover:text-filament"
+                >
+                    @{SITE.aka}
+                </a>
             </span>
             <span class="data lowercase text-ink-soft">
-                <time data-clock class="text-ink">
-                    --:--:--
-                </time>{" "}
+                <time data-clock class="text-ink">--:--:--</time>{" "}
                 local
             </span>
-            <span class="data flex items-center gap-3 lowercase text-ink-soft">
-                {NAV.map(({ href, label }) => (
-                    <a
-                        href={href}
-                        class="transition-all duration-200 hover:text-filament active:scale-95"
-                    >
-                        {label}
-                    </a>
-                ))}
+            <nav
+                aria-label="Footer"
+                class="data flex items-center gap-3 lowercase text-ink-soft"
+            >
+                {
+                    NAV.map(({ href, label }) => (
+                        <a
+                            href={href}
+                            class="transition-all duration-200 hover:text-filament active:scale-95"
+                        >
+                            {label}
+                        </a>
+                    ))
+                }
                 <a
                     href="#main"
                     class="transition-all duration-200 hover:text-filament active:scale-95"
                 >
                     top
                 </a>
-            </span>
-        </div>
-
-        <div
-            class="mt-10 flex items-end justify-center gap-2"
-            aria-hidden="true"
-        >
-            <Sticker
-                id="loop-arrow-orange"
-                tone="filament"
-                size={40}
-                rotate={-18}
-                class="-translate-y-0"
-            />
-            <span class="serif-accent text-3xl leading-none text-ink-soft">
-                @{SITE.aka}
-            </span>
+            </nav>
         </div>
     </div>
 </footer>
