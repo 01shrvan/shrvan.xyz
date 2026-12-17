@@ -25,12 +25,21 @@ import { SITE } from "@/lib/site";
             <div class="og-glow" aria-hidden="true"></div>
 
             <div class="relative flex items-center gap-7">
-                <img
-                    src="/pfp.png"
-                    alt=""
-                    class="size-[116px] rounded-full object-cover ring-1 ring-ink/15"
-                />
-                <span class="og-name serif-accent">
+                <div class="relative">
+                    <img
+                        src="/pfp.png"
+                        alt=""
+                        class="size-[116px] rounded-full object-cover ring-1 ring-ink/15"
+                    />
+                    <Sticker
+                        id="sparkle-cross"
+                        tone="gold"
+                        size={30}
+                        rotate={12}
+                        class="absolute -left-3 -top-2"
+                    />
+                </div>
+                <span class="og-name serif-accent relative">
                     <span class="relative inline-block">
                         s
                         <Sticker
@@ -42,14 +51,39 @@ import { SITE } from "@/lib/site";
                         />
                     </span>
                     hrvan benke
+                    <Sticker
+                        id="sparkle-four"
+                        tone="filament"
+                        size={42}
+                        rotate={10}
+                        class="absolute -right-10 -top-7"
+                    />
                 </span>
             </div>
+
+            <span class="role-chip">
+                <span class="role-dot" aria-hidden="true"></span>
+                frontend heavy
+            </span>
 
             <span class="data og-muted absolute bottom-7 left-10 lowercase">
                 shrvan.xyz
             </span>
-            <span class="data og-muted absolute bottom-7 right-10 lowercase">
+            <span class="og-sign absolute bottom-5 right-10 lowercase">
                 {SITE.aka}
+                <svg
+                    class="og-sign-line"
+                    viewBox="0 0 160 12"
+                    fill="none"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M3 9C35 3 70 12 105 6c18-3 34-2 52-4"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                    />
+                </svg>
             </span>
         </div>
 
@@ -87,13 +121,56 @@ import { SITE } from "@/lib/site";
                 inset: 0;
                 background: radial-gradient(
                     ellipse 55% 65% at 50% 50%,
-                    color-mix(in oklch, oklch(0.755 0.165 48) 16%, transparent)
+                    color-mix(in oklch, var(--color-filament) 16%, transparent)
                         0%,
                     transparent 70%
                 );
             }
+            .role-chip {
+                position: relative;
+                margin-top: 30px;
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 7px 18px;
+                font-size: 25px;
+                line-height: 1.35;
+                color: var(--color-ink-soft);
+                border: 1px solid
+                    color-mix(in oklch, var(--color-ink) 10%, transparent);
+                border-radius: 0.5rem;
+                background: color-mix(
+                    in oklch,
+                    var(--color-ink) 4%,
+                    transparent
+                );
+            }
+            .role-dot {
+                width: 7px;
+                height: 7px;
+                border-radius: 999px;
+                background: var(--color-filament);
+            }
             .og-muted {
                 color: var(--color-ink-soft);
+            }
+            .og-sign {
+                font-family: var(--font-hand);
+                font-weight: 500;
+                font-size: 46px;
+                line-height: 1;
+                color: var(--color-ink-soft);
+                transform: rotate(-2deg);
+                transform-origin: center;
+            }
+            .og-sign-line {
+                position: absolute;
+                left: 8px;
+                bottom: -11px;
+                width: 96px;
+                height: 10px;
+                overflow: visible;
+                color: var(--color-rose);
             }
         </style>
     </body>
