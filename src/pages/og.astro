@@ -1,0 +1,106 @@
+---
+import "@/styles/app.css";
+import { SITE } from "@/lib/site";
+---
+
+<!doctype html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>og card</title>
+    <style>
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body class="grain">
+    <div class="og-card flex h-[630px] w-[1200px] flex-col overflow-hidden">
+      <div class="og-top relative flex flex-[0_0_52%] items-center justify-center">
+        <div class="og-dots" aria-hidden="true"></div>
+        <div class="relative flex items-center gap-5">
+          <img
+            src="/pfp.png"
+            alt=""
+            class="size-[92px] rounded-full object-cover ring-1 ring-ink/15"
+          />
+          <span class="og-name">{SITE.name.toLowerCase()}</span>
+        </div>
+        <span class="data absolute bottom-5 left-10 lowercase text-ink-soft">
+          /shruh-vun · ben-kay/
+        </span>
+        <span class="data absolute bottom-5 right-10 lowercase text-ink-soft">
+          {SITE.aka}
+        </span>
+      </div>
+
+      <div class="og-bottom relative flex flex-1 flex-col justify-between px-10 py-8">
+        <p class="og-home-lede max-w-[46ch]">
+          full-stack engineer from mumbai, mostly living on the frontend
+        </p>
+
+        <div class="flex items-center justify-between">
+          <span class="og-muted data lowercase">shrvan.xyz</span>
+          <img
+            src="/pfp.png"
+            alt=""
+            class="size-7 rounded-full object-cover opacity-90"
+          />
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .og-top {
+        background: var(--color-ground);
+        color: var(--color-ink);
+      }
+      .og-name {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 82px;
+        line-height: 0.95;
+        letter-spacing: -0.01em;
+      }
+      .og-dots {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          circle,
+          color-mix(in oklch, var(--color-filament) 55%, transparent) 1.4px,
+          transparent 1.5px
+        );
+        background-size: 9px 9px;
+        mask-image: radial-gradient(
+          ellipse 52% 72% at 50% 50%,
+          black 0%,
+          color-mix(in oklch, black 45%, transparent) 42%,
+          transparent 74%
+        );
+        opacity: 0.55;
+      }
+      .og-bottom {
+        background:
+          radial-gradient(
+            ellipse 70% 90% at 88% 110%,
+            color-mix(in oklch, oklch(0.755 0.165 48) 24%, transparent) 0%,
+            transparent 68%
+          ),
+          oklch(0.185 0.024 272);
+        color: oklch(0.946 0.026 88);
+      }
+      .og-home-lede {
+        font-size: 27px;
+        line-height: 1.4;
+        color: oklch(0.88 0.024 88);
+      }
+      .og-muted {
+        color: oklch(0.765 0.024 88);
+      }
+    </style>
+  </body>
+</html>
