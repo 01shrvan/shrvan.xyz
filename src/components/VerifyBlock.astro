@@ -1,4 +1,6 @@
 ---
+import CodeScroll from "./CodeScroll";
+
 interface Props {
   items: { command: string; result?: string }[];
 }
@@ -13,9 +15,11 @@ const { items } = Astro.props;
           <span aria-hidden class="data shrink-0 pt-[0.15em] text-rule-strong">
             $
           </span>
-          <code class="data min-w-0 flex-1 overflow-x-auto whitespace-pre text-ink">
-            {item.command}
-          </code>
+          <CodeScroll
+            client:visible
+            text={item.command}
+            className="data min-w-0 flex-1 text-ink"
+          />
           <button
             type="button"
             data-copy={item.command}
@@ -25,7 +29,12 @@ const { items } = Astro.props;
           </button>
         </div>
         {item.result && (
-          <pre class="data overflow-x-auto border-t border-dashed bg-surface/50 px-3 py-2.5 text-ink-soft sm:px-4">{item.result}</pre>
+          <CodeScroll
+            client:visible
+            text={item.result}
+            className="border-t border-dashed bg-surface/50"
+            preClassName="data px-3 py-2.5 text-ink-soft sm:px-4"
+          />
         )}
       </div>
     ))
