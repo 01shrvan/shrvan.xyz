@@ -4,6 +4,8 @@ tldr: "i rebuilt this site on astro so it would ship almost no javascript. then 
 date: 2026-08-19
 ---
 
+*update, december 2026. the square is gone. the homepage now has a dithered band across the top, made with the same shader library, so it still loads react. it is about 72 KB of javascript gzipped, against 68 KB when i wrote this. everything below is how the site was in august.*
+
 i rebuilt this site on astro. the pitch for astro is that it ships no javascript unless you ask for it, and everything is static html by default. that's the whole reason i moved.
 
 then i actually measured what it ships. worth doing, because i was wrong about my own site.
