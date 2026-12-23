@@ -1,6 +1,4 @@
 ---
-import { SITE } from "@/lib/site";
-
 const quotes = [
     {
         text: "romanticize your life. delulu is the solulu until the plan works.",
@@ -55,7 +53,10 @@ const quotes = [
 const quote = quotes[0];
 ---
 
-<footer class="site-footer relative text-ink">
+<footer
+    class="site-footer relative text-ink"
+    data-quotes={JSON.stringify(quotes)}
+>
     <div class="relative mx-auto w-full max-w-sheet px-gutter pb-28 pt-16">
         <p class="text-center text-step-1 leading-snug" data-quote-text>
             {quote.text}
@@ -188,33 +189,37 @@ const quote = quotes[0];
     }
 </style>
 
-<script define:vars={{ quotes }}>
-    const quoteText = document.querySelector("[data-quote-text]");
-    const quoteAttr = document.querySelector("[data-quote-attr]");
-    const now = new Date();
-    now.setHours(0, 0, 0, 0);
-    const dayOfYear = Math.floor(
-        (now.getTime() - new Date(now.getFullYear(), 0, 0).getTime()) /
-            86400000,
-    );
-    const daily = quotes[dayOfYear % quotes.length];
-    if (quoteText) quoteText.textContent = daily.text;
-    if (quoteAttr) quoteAttr.textContent = daily.attr;
+<script>
+    document.addEventListener("astro:page-load", () => {
+        const footer = document.querySelector<HTMLElement>("[data-quotes]");
+        if (!footer) return;
 
-    const sign = document.querySelector(".sign-wrap");
-    if (sign) {
+        const quotes: { text: string; attr: string }[] = JSON.parse(
+            footer.dataset.quotes ?? "[]",
+        );
+        const now = new Date();
+        const dayOfYear = Math.floor(
+            (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) -
+                Date.UTC(now.getFullYear(), 0, 0)) /
+                86400000,
+        );
+        const daily = quotes[dayOfYear % quotes.length];
+        const text = footer.querySelector("[data-quote-text]");
+        const attr = footer.querySelector("[data-quote-attr]");
+        if (daily && text) text.textContent = daily.text;
+        if (daily && attr) attr.textContent = daily.attr;
+
+        const sign = footer.querySelector(".sign-wrap");
+        if (!sign) return;
         sign.classList.add("sign-armed");
         const io = new IntersectionObserver(
             (entries) => {
-                for (const entry of entries) {
-                    if (entry.isIntersecting) {
-                        sign.classList.add("signing");
-                        io.disconnect();
-                    }
-                }
+                if (!entries.some((entry) => entry.isIntersecting)) return;
+                sign.classList.add("signing");
+                io.disconnect();
             },
             { threshold: 0.35 },
         );
         io.observe(sign);
-    }
+    });
 </script>

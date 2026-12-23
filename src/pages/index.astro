@@ -612,95 +612,90 @@ const socials = [
 </style>
 
 <script>
-    document.addEventListener("click", async (event) => {
-        const target = event.target as HTMLElement | null;
-        const button = target?.closest<HTMLButtonElement>("[data-copy]");
-        if (!button) return;
-        const label = button.querySelector("[data-copy-label]");
-        if (!label) return;
-        try {
-            await navigator.clipboard.writeText(button.dataset.copy ?? "");
-            label.textContent = "copied";
-        } catch {
-            label.textContent = "select it";
-        }
-        setTimeout(() => (label.textContent = "copy"), 2000);
-    });
+    import "@/lib/copy";
 
-    const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-    ).matches;
+    let rotation = 0;
+    document.addEventListener("astro:before-swap", () =>
+        window.clearInterval(rotation),
+    );
 
-    document
-        .querySelectorAll<HTMLElement>("[data-swaplink]")
-        .forEach((link) => {
-            const key = link.getAttribute("data-swaplink");
-            const target = document.querySelector<HTMLElement>(
-                `[data-swap="${key}"]`,
-            );
-            if (!target) return;
-            const para = target.closest("p");
-            const dflt = target.textContent ?? "";
-            const hov = target.getAttribute("data-hover") ?? dflt;
-            let timer = 0;
-            let restore = 0;
+    document.addEventListener("astro:page-load", () => {
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        ).matches;
 
-            const write = (txt: string, animate: boolean) => {
-                target.classList.add("swap-blur");
-                window.clearTimeout(timer);
-                timer = window.setTimeout(
-                    () => {
-                        if (!animate || reduceMotion) {
-                            target.textContent = txt;
-                            target.classList.remove("swap-blur");
-                            return;
-                        }
-                        target.textContent = "";
-                        target.classList.remove("swap-blur");
-                        let i = 0;
-                        const step = () => {
-                            i++;
-                            target.textContent = txt.slice(0, i);
-                            if (i < txt.length)
-                                timer = window.setTimeout(step, 16);
-                        };
-                        step();
-                    },
-                    reduceMotion ? 0 : 160,
+        document
+            .querySelectorAll<HTMLElement>("[data-swaplink]")
+            .forEach((link) => {
+                const key = link.getAttribute("data-swaplink");
+                const target = document.querySelector<HTMLElement>(
+                    `[data-swap="${key}"]`,
                 );
-            };
+                if (!target) return;
+                const para = target.closest("p");
+                const dflt = target.textContent ?? "";
+                const hov = target.getAttribute("data-hover") ?? dflt;
+                let timer = 0;
+                let restore = 0;
 
-            link.addEventListener("mouseenter", () => {
-                window.clearTimeout(restore);
-                if (para) para.style.minHeight = `${para.offsetHeight}px`;
-                write(hov, true);
-            });
-            link.addEventListener("mouseleave", () => {
-                write(dflt, false);
-                window.clearTimeout(restore);
-                restore = window.setTimeout(() => {
-                    if (para) para.style.minHeight = "";
-                }, 240);
-            });
-        });
+                const write = (txt: string, animate: boolean) => {
+                    target.classList.add("swap-blur");
+                    window.clearTimeout(timer);
+                    timer = window.setTimeout(
+                        () => {
+                            if (!animate || reduceMotion) {
+                                target.textContent = txt;
+                                target.classList.remove("swap-blur");
+                                return;
+                            }
+                            target.textContent = "";
+                            target.classList.remove("swap-blur");
+                            let i = 0;
+                            const step = () => {
+                                i++;
+                                target.textContent = txt.slice(0, i);
+                                if (i < txt.length)
+                                    timer = window.setTimeout(step, 16);
+                            };
+                            step();
+                        },
+                        reduceMotion ? 0 : 160,
+                    );
+                };
 
-    const rotator = document.querySelector<HTMLElement>("[data-rotator]");
-    if (rotator && !reduceMotion) {
-        const words = [
-            "full-stack engineer",
-            "frontend heavy",
-            "building parchi",
-            "rust on weekends",
-            "open to work",
-        ];
-        let wi = 0;
-        setInterval(() => {
-            rotator.classList.add("is-swapping");
-            setTimeout(() => {
-                wi = (wi + 1) % words.length;
-                rotator.textContent = words[wi];
-                rotator.classList.remove("is-swapping");
-            }, 500);
-        }, 3400);
-    }
+                link.addEventListener("mouseenter", () => {
+                    window.clearTimeout(restore);
+                    if (para) para.style.minHeight = `${para.offsetHeight}px`;
+                    write(hov, true);
+                });
+                link.addEventListener("mouseleave", () => {
+                    write(dflt, false);
+                    window.clearTimeout(restore);
+                    restore = window.setTimeout(() => {
+                        if (para) para.style.minHeight = "";
+                    }, 240);
+                });
+            });
+
+        const rotator = document.querySelector<HTMLElement>("[data-rotator]");
+        if (rotator && !reduceMotion) {
+            const words = [
+                "full-stack engineer",
+                "frontend heavy",
+                "building parchi",
+                "rust on weekends",
+                "open to work",
+            ];
+            let wi = 0;
+            window.clearInterval(rotation);
+            rotation = window.setInterval(() => {
+                rotator.classList.add("is-swapping");
+                setTimeout(() => {
+                    wi = (wi + 1) % words.length;
+                    rotator.textContent = words[wi];
+                    rotator.classList.remove("is-swapping");
+                }, 500);
+            }, 3400);
+        }
+    });
 </script>

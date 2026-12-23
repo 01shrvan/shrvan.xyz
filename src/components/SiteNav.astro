@@ -105,25 +105,25 @@ const isActive = (href: string) =>
 </style>
 
 <script>
-  const hov = document.querySelector<HTMLElement>("[data-nav-hover]");
-  const links = Array.from(
-    document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"),
-  );
-
-  function showHover(link: HTMLAnchorElement) {
+  document.addEventListener("astro:page-load", () => {
+    const hov = document.querySelector<HTMLElement>("[data-nav-hover]");
     if (!hov) return;
-    hov.style.transform = `translate(${link.offsetLeft}px, -50%)`;
-    hov.style.opacity = "1";
-  }
 
-  function clearHover() {
-    if (hov) hov.style.opacity = "0";
-  }
+    const show = (link: HTMLAnchorElement) => {
+      hov.style.transform = `translate(${link.offsetLeft}px, -50%)`;
+      hov.style.opacity = "1";
+    };
+    const clear = () => {
+      hov.style.opacity = "0";
+    };
 
-  for (const link of links) {
-    link.addEventListener("mouseenter", () => showHover(link));
-    link.addEventListener("focus", () => showHover(link));
-    link.addEventListener("mouseleave", clearHover);
-    link.addEventListener("blur", clearHover);
-  }
+    document
+      .querySelectorAll<HTMLAnchorElement>("[data-nav-link]")
+      .forEach((link) => {
+        link.addEventListener("mouseenter", () => show(link));
+        link.addEventListener("focus", () => show(link));
+        link.addEventListener("mouseleave", clear);
+        link.addEventListener("blur", clear);
+      });
+  });
 </script>

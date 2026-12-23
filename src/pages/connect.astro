@@ -84,20 +84,5 @@ import { SITE, SOCIALS } from "@/lib/site";
 </Base>
 
 <script>
-    document.addEventListener("click", async (event) => {
-        const target = event.target as HTMLElement | null;
-        const button = target?.closest<HTMLButtonElement>("[data-copy]");
-        if (!button) return;
-
-        const label = button.querySelector("[data-copy-label]");
-        if (!label) return;
-
-        try {
-            await navigator.clipboard.writeText(button.dataset.copy ?? "");
-            label.textContent = "copied";
-        } catch {
-            label.textContent = "select it";
-        }
-        setTimeout(() => (label.textContent = "copy"), 2000);
-    });
+  import "@/lib/copy";
 </script>
