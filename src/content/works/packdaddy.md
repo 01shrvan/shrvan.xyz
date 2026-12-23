@@ -1,6 +1,6 @@
 ---
 title: packdaddy
-description: "zero-dependency CLI that finds unused, outdated, vulnerable, and heavy packages across npm, pnpm, yarn, and bun. published on npm. audit any project in one command."
+description: "CLI that finds unused, outdated, vulnerable, and heavy packages across npm, pnpm, yarn, and bun. published on npm. audit any project in one command."
 role: tooling lead
 href: https://packdaddy.vercel.app/
 repo: https://github.com/01shrvan/packdaddy
@@ -18,7 +18,8 @@ numbers:
     value: "4"
     note: "npm, pnpm, yarn, bun"
   - label: dependencies
-    value: "0"
+    value: "1"
+    note: "@clack/prompts, for the terminal ui"
   - label: install step
     value: "none"
     note: "runs through npx"

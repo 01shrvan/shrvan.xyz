@@ -2,8 +2,7 @@
 title: align network
 description: "a thought-based matchmaking platform for gen z and niche creators. 134+ waitlist signups before launch, 30+ active users in the first week after. next.js and prisma on neon postgres."
 role: low-ball ceo + product brain
-href: https://align-network.xyz
-repo: https://github.com/01shrvan/align-network
+href: https://github.com/01shrvan/align-dev
 date: 2026-01-04
 featured: true
 order: 3
