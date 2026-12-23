@@ -6,7 +6,7 @@ import SiteNav from "@/components/SiteNav.astro";
 import EntryRow from "@/components/EntryRow.astro";
 import StackList from "@/components/StackList.astro";
 import Sticker from "@/components/Sticker.astro";
-import { SITE, SOCIALS, NAV, EXPERIENCE } from "@/lib/site";
+import { SITE, SOCIALS, EXPERIENCE } from "@/lib/site";
 import { projectGlyph } from "@/lib/projectIcons";
 import SiteFooter from "@/components/SiteFooter.astro";
 import DitherBand from "@/components/DitherBand";
@@ -118,21 +118,16 @@ const socials = [
     <div class="mx-auto w-full max-w-sheet">
         <main id="main" class="relative z-10 -mt-32 px-gutter pb-6 pt-4 sm:-mt-40 md:-mt-52 lg:-mt-56">
             <header class="relative mt-2 sm:mt-3">
-                <h1 class="flex flex-wrap items-end gap-x-3 gap-y-1">
+                <h1 aria-label="shrvan benke" class="flex flex-wrap items-end gap-x-3 gap-y-1">
                     <span class="serif-accent pt-5 text-[clamp(2rem,1.55rem+3.2vw,3.4rem)] leading-[1.05]">
-                        <span class="relative inline-block">
-                            s
-                            <Sticker
+                        <span class="relative inline-block">s<Sticker
                                 id="crown-rays"
                                 tone="rose"
                                 size={28}
                                 rotate={-30}
                                 class="absolute -top-0 -left-2 max-lg:-top-1 max-sm:scale-[0.75]"
-                            />
-                        </span>
-                        hrvan benke
-                    </span>
-                    <span class="data self-end pb-2 text-ink-dim max-sm:basis-full max-sm:pb-0">
+                            /></span>hrvan benke</span>
+                    <span class="data self-end pb-2 text-ink-soft max-sm:basis-full max-sm:pb-0">
                         /shruh-vun · ben-kay/
                     </span>
                 </h1>
@@ -435,7 +430,7 @@ const socials = [
                                         {job.note}
                                     </p>
                                 </div>
-                                <span class="data shrink-0 pt-1 text-ink-dim opacity-60 transition-opacity duration-200 group-hover:opacity-100">
+                                <span class="data shrink-0 pt-1 text-ink-soft">
                                     {job.period} · {job.stamp}
                                 </span>
                             </div>
@@ -582,7 +577,7 @@ const socials = [
         margin: 14px auto 0;
         padding: 4px 10px;
         border-radius: 999px;
-        color: var(--color-ink-dim);
+        color: var(--color-ink-soft);
         font-size: 0.73rem;
         transition:
             color 180ms var(--ease-out-quint),
