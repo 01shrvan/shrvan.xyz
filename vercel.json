@@ -3,5 +3,8 @@
   "framework": "astro",
   "buildCommand": "astro build",
   "outputDirectory": "dist",
-  "installCommand": "npm install"
+  "installCommand": "npm install",
+  "redirects": [
+    { "source": "/works/align-network", "destination": "/works", "permanent": false }
+  ]
 }
