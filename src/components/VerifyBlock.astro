@@ -1,6 +1,4 @@
 ---
-import CodeScroll from "./CodeScroll";
-
 interface Props {
   items: { command: string; result?: string }[];
 }
@@ -15,11 +13,7 @@ const { items } = Astro.props;
           <span aria-hidden class="data shrink-0 pt-[0.15em] text-rule-strong">
             $
           </span>
-          <CodeScroll
-            client:visible
-            text={item.command}
-            className="data min-w-0 flex-1 text-ink"
-          />
+          <code class="data min-w-0 flex-1 whitespace-pre-wrap pt-[0.15em] leading-relaxed text-ink [overflow-wrap:anywhere]">{item.command.split(" ").map((part, n) => <>{n > 0 && " "}<span class="inline-block max-w-full">{part}</span></>)}</code>
           <button
             type="button"
             data-copy={item.command}
@@ -29,12 +23,7 @@ const { items } = Astro.props;
           </button>
         </div>
         {item.result && (
-          <CodeScroll
-            client:visible
-            text={item.result}
-            className="border-t border-dashed bg-surface/50"
-            preClassName="data px-3 py-2.5 text-ink-soft sm:px-4"
-          />
+          <p class="data whitespace-pre-wrap border-t border-dashed bg-surface/50 px-3 py-2.5 text-ink-soft [overflow-wrap:anywhere] sm:px-4">{item.result}</p>
         )}
       </div>
     ))
