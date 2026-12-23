@@ -104,12 +104,24 @@
             color 600ms ease;
     }
 
-    html.theme-switching body,
-    html.theme-switching body * {
-        transition:
-            background-color 320ms ease,
-            border-color 320ms ease,
-            color 320ms ease;
+    html.theme-switching *,
+    html.theme-switching *::before,
+    html.theme-switching *::after {
+        transition: none !important;
+    }
+
+    html.theme-switching::view-transition {
+        pointer-events: none;
+    }
+
+    html.theme-switching::view-transition-old(root) {
+        animation: none;
+        mix-blend-mode: normal;
+    }
+
+    html.theme-switching::view-transition-new(root) {
+        animation: theme-fade 380ms var(--ease-out-quint) both;
+        mix-blend-mode: normal;
     }
 
     :focus-visible {
@@ -239,6 +251,12 @@
         pointer-events: none;
         opacity: var(--grain-opacity);
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+}
+
+@keyframes theme-fade {
+    from {
+        opacity: 0;
     }
 }
 

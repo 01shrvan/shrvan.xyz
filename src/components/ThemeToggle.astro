@@ -32,17 +32,43 @@
 </button>
 
 <script>
+  let latest = 0;
+  let pending: "light" | "dark" | null = null;
+
   document.addEventListener("click", (event) => {
     const target = event.target as HTMLElement | null;
     if (!target?.closest("[data-theme-toggle]")) return;
 
     const root = document.documentElement;
-    const next = root.classList.contains("light") ? "dark" : "light";
+    const current =
+      pending ?? (root.classList.contains("light") ? "light" : "dark");
+    const next = current === "light" ? "dark" : "light";
+    pending = next;
+
+    const run = ++latest;
+    const swap = () => {
+      root.classList.toggle("light", next === "light");
+      root.classList.toggle("dark", next === "dark");
+    };
+    const settle = () => {
+      if (run !== latest) return;
+      pending = null;
+      root.classList.remove("theme-switching");
+    };
 
     root.classList.add("theme-switching");
-    root.classList.toggle("light", next === "light");
-    root.classList.toggle("dark", next === "dark");
-    window.setTimeout(() => root.classList.remove("theme-switching"), 620);
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (document.startViewTransition && !reduceMotion) {
+      const transition = document.startViewTransition(swap);
+      transition.ready.catch(() => {});
+      transition.finished.then(settle, settle);
+    } else {
+      swap();
+      requestAnimationFrame(() => requestAnimationFrame(settle));
+    }
 
     try {
       sessionStorage.setItem("theme", next);
