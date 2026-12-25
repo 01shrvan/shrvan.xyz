@@ -48,7 +48,7 @@ after the fixes it finds 20 of 20 planted bugs with 0 false alarms on the 20 cor
 
 then i tried it on public sites of open source projects, without knowing if any had this bug.
 
-8 checked so far. 6 were clean, and a few of those cancel the old request, which is the right thing to do. 2 broke, 3 out of 3 times. one shows results for the previous search. the other has two filters selected and shows the wrong products.
+i checked 10. 7 were clean, and a few of those cancel the old request, which is the right thing to do. 1 came back unsure. 2 broke, 3 out of 3 times. one shows results for the previous search. the other has two filters selected and shows the wrong products.
 
 i am not naming them here because the maintainers should hear it first. and i forced the late reply, so i can't say how often a real user sees it.
 
@@ -64,4 +64,8 @@ it holds one reply at a time, so a bug that needs two late replies can be missed
 
 it blocks writes by default, because repeating your steps repeats whatever they do.
 
-queuejump is at [github.com/01shrvan/queuejump](https://github.com/01shrvan/queuejump). if you have a search box, try that first.
+```sh
+pnpm add -D queuejump
+```
+
+the code is at [github.com/01shrvan/queuejump](https://github.com/01shrvan/queuejump). if you have a search box, try that first.

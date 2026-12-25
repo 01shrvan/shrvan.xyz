@@ -9,6 +9,8 @@ featured: true
 order: 2
 stack: [TypeScript, Node.js, Playwright, CLI]
 verify:
+  - command: "pnpm add -D queuejump"
+    result: "0.1.0 on npm"
   - command: "pnpm test"
     result: "17 tests passed"
   - command: "pnpm fixtures"
@@ -20,8 +22,8 @@ numbers:
   - label: false alarms
     value: "0 / 20"
   - label: real sites
-    value: "2 bugs in 8"
-    note: "not confirmed by the maintainers yet"
+    value: "2 bugs in 10"
+    note: "1 more unsure, none confirmed by the maintainers yet"
 counter:
   claim: "20 out of 20 is on apps i wrote myself, and i fixed the tool against some of them."
   detail: "it missed three at first. the late reply is also forced every time, so it shows that a page can break and not how often it does. the idea is from research, ajaxracer did it in 2018."
