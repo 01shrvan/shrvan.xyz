@@ -19,7 +19,7 @@ const { items } = Astro.props;
             data-copy={item.command}
             class="data shrink-0 border border-rule-strong px-1.5 py-0.5 uppercase text-ink-soft transition-colors duration-200 hover:border-filament hover:text-filament"
           >
-            <span data-copy-label>copy</span>
+            <span data-copy-label aria-live="polite">copy</span>
           </button>
         </div>
         {item.result && (

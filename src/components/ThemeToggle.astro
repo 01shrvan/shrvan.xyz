@@ -49,6 +49,10 @@
     const swap = () => {
       root.classList.toggle("light", next === "light");
       root.classList.toggle("dark", next === "dark");
+      const bar = document.querySelector<HTMLMetaElement>(
+        "meta[name=theme-color]",
+      );
+      if (bar) bar.content = bar.dataset[next] ?? bar.content;
     };
     const settle = () => {
       if (run !== latest) return;

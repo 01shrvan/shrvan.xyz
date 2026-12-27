@@ -2,6 +2,8 @@
 import "@/styles/app.css";
 import { ClientRouter } from "astro:transitions";
 import { SITE } from "@/lib/site";
+import interFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import serifFont from "@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url";
 
 interface Props {
   title?: string;
@@ -19,6 +21,7 @@ const pageTitle = (
   title ? `${title} | ${SITE.name}` : `${SITE.name} | ${SITE.role}`
 ).toLowerCase();
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const isHome = Astro.url.pathname === "/";
 const ogImage = new URL(image, Astro.site);
 ---
 
@@ -27,6 +30,8 @@ const ogImage = new URL(image, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
+    {isHome && <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
@@ -61,8 +66,7 @@ const ogImage = new URL(image, Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <meta name="theme-color" content="oklch(0.185 0.024 272)" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="oklch(0.967 0.018 88)" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="oklch(0.967 0.018 88)" data-light="oklch(0.967 0.018 88)" data-dark="oklch(0.185 0.024 272)" />
 
     <script is:inline>
       (() => {
@@ -70,6 +74,10 @@ const ogImage = new URL(image, Astro.site);
           history.scrollRestoration = "manual";
         } catch {
         }
+        const paintBar = (doc, dark) => {
+          const bar = doc.querySelector("meta[name=theme-color]");
+          if (bar) bar.content = dark ? bar.dataset.dark : bar.dataset.light;
+        };
         const apply = (root) => {
           let saved = null;
           try {
@@ -80,6 +88,7 @@ const ogImage = new URL(image, Astro.site);
           const dark = saved === "dark" || saved === "light" ? saved === "dark" : hour < 7 || hour >= 19;
           root.classList.toggle("dark", dark);
           root.classList.toggle("light", !dark);
+          paintBar(root.ownerDocument, dark);
         };
 
         apply(document.documentElement);
