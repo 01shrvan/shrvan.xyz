@@ -45,52 +45,32 @@ export const STACK = [
   {
     layer: "Languages",
     tools: [
-      { name: "JavaScript", url: "https://developer.mozilla.org/docs/Web/JavaScript", icon: "javascript" },
       { name: "TypeScript", url: "https://typescriptlang.org", icon: "typescript" },
-      { name: "HTML", url: "https://developer.mozilla.org/docs/Web/HTML", icon: "html5" },
-      { name: "CSS", url: "https://developer.mozilla.org/docs/Web/CSS", icon: "css" },
-      { name: "C", url: "https://en.cppreference.com/w/c", icon: "c" },
-      { name: "C++", url: "https://isocpp.org", icon: "cplusplus" },
+      { name: "JavaScript", url: "https://developer.mozilla.org/docs/Web/JavaScript", icon: "javascript" },
+      { name: "Rust", url: "https://rust-lang.org", icon: "rust" },
     ],
   },
   {
     layer: "Frontend",
     tools: [
       { name: "Next.js", url: "https://nextjs.org", icon: "nextdotjs" },
-      { name: "React.js", url: "https://react.dev", icon: "react" },
-      { name: "React Native", url: "https://reactnative.dev", icon: "react" },
-      { name: "shadcn/ui", url: "https://ui.shadcn.com", icon: "shadcnui" },
-      { name: "TailwindCSS", url: "https://tailwindcss.com", icon: "tailwindcss" },
-      { name: "Redux", url: "https://redux.js.org", icon: "redux" },
+      { name: "React", url: "https://react.dev", icon: "react" },
+      { name: "Astro", url: "https://astro.build", icon: "astro" },
+      { name: "Tailwind CSS", url: "https://tailwindcss.com", icon: "tailwindcss" },
     ],
   },
   {
     layer: "Backend",
     tools: [
       { name: "Node.js", url: "https://nodejs.org", icon: "nodedotjs" },
-      { name: "Express.js", url: "https://expressjs.com", icon: "express" },
-      { name: "tRPC", url: "https://trpc.io", icon: "trpc" },
-      { name: "RESTful APIs", url: "https://developer.mozilla.org/docs/Glossary/REST" },
-    ],
-  },
-  {
-    layer: "Databases",
-    tools: [
-      { name: "MongoDB", url: "https://mongodb.com", icon: "mongodb" },
-      { name: "Mongoose", url: "https://mongoosejs.com", icon: "mongoose" },
+      { name: "Hono", url: "https://hono.dev", icon: "hono" },
       { name: "Supabase", url: "https://supabase.com", icon: "supabase" },
-      { name: "DrizzleORM", url: "https://orm.drizzle.team", icon: "drizzle" },
-      { name: "SQLite", url: "https://sqlite.org", icon: "sqlite" },
     ],
   },
   {
-    layer: "Tools",
+    layer: "Testing",
     tools: [
-      { name: "Git", url: "https://git-scm.com", icon: "git" },
-      { name: "Postman", url: "https://postman.com", icon: "postman" },
-      { name: "Figma", url: "https://figma.com", icon: "figma" },
-      { name: "Vercel", url: "https://vercel.com", icon: "vercel" },
-      { name: "Netlify", url: "https://netlify.com", icon: "netlify" },
+      { name: "Playwright", url: "https://playwright.dev" },
     ],
   },
 ] as const;
