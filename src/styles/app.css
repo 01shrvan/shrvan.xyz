@@ -124,6 +124,10 @@
         mix-blend-mode: normal;
     }
 
+    html.theme-switching [data-site-nav] {
+        view-transition-name: none !important;
+    }
+
     :focus-visible {
         outline: 2px solid var(--color-filament);
         outline-offset: 3px;

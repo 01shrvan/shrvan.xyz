@@ -26,9 +26,15 @@ const links = [
 ];
 const isActive = (href: string) =>
   href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
+const activeIndex = links.findIndex(({ href }) => isActive(href));
 ---
 
-<div class="pointer-events-none fixed inset-x-0 bottom-3 z-50 px-3" data-site-nav>
+<div class="pointer-events-none fixed inset-x-0 bottom-3 z-50 px-3"
+  data-site-nav
+  transition:persist="site-nav"
+  transition:name="site-nav"
+  transition:animate="none"
+>
   <div class="flex justify-center">
     <nav
       aria-label="Primary"
@@ -39,6 +45,11 @@ const isActive = (href: string) =>
         class="absolute left-0 top-1/2 size-10 rounded-full bg-surface opacity-0 [transform:translateY(-50%)] [transition:transform_320ms_cubic-bezier(.3,1.35,.35,1),opacity_180ms_ease]"
         data-nav-hover
         aria-hidden="true"></span>
+      <span
+        class="nav-blob"
+        style={activeIndex < 0 ? "opacity:0" : `transform:translate(${4 + activeIndex * 44}px, -50%)`}
+        data-nav-blob
+        aria-hidden="true"></span>
       {
         links.map(({ href, label, icon }) => (
           <a
@@ -46,15 +57,8 @@ const isActive = (href: string) =>
             aria-label={label}
             aria-current={isActive(href) ? "page" : undefined}
             data-nav-link
-            data-active={isActive(href) ? "true" : undefined}
-            class:list={[
-              "nav-link relative z-10 grid size-10 place-items-center rounded-full transition-colors duration-200 active:scale-95",
-              isActive(href) ? "text-ground" : "text-ink-soft",
-            ]}
+            class="nav-link relative z-10 grid size-10 place-items-center rounded-full transition-colors duration-200 active:scale-95"
           >
-            {isActive(href) && (
-              <span class="nav-active-blob" aria-hidden="true" />
-            )}
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -78,26 +82,29 @@ const isActive = (href: string) =>
 </div>
 
 <style>
-  .nav-link:not([data-active="true"]):hover {
+  .nav-link {
+    color: var(--color-ink-soft);
+  }
+  .nav-link:hover {
     color: var(--color-ink);
   }
-  .nav-active-blob {
+  .nav-link[aria-current="page"] {
+    color: var(--color-ground);
+  }
+  .nav-blob {
     position: absolute;
-    inset: 0;
+    left: 0;
+    top: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
     background: var(--color-filament);
     border-radius: 55% 45% 48% 52% / 50% 55% 45% 50%;
-    animation: nav-in 480ms cubic-bezier(0.3, 1.35, 0.35, 1) both;
-  }
-  @keyframes nav-in {
-    from {
-      transform: translateX(-12px) rotate(-5deg);
-      opacity: 0.4;
-    }
+    transition:
+      transform 460ms cubic-bezier(0.3, 1.2, 0.35, 1),
+      opacity 180ms ease;
   }
   @media (prefers-reduced-motion: reduce) {
-    .nav-active-blob {
-      animation: none;
-    }
+    .nav-blob,
     [data-nav-hover] {
       transition: none;
     }
@@ -105,25 +112,49 @@ const isActive = (href: string) =>
 </style>
 
 <script>
-  document.addEventListener("astro:page-load", () => {
-    const hov = document.querySelector<HTMLElement>("[data-nav-hover]");
-    if (!hov) return;
+  const linkOf = (event: Event) =>
+    (event.target as Element | null)?.closest?.<HTMLElement>("[data-nav-link]");
+  const place = (el: HTMLElement, link: HTMLElement) => {
+    el.style.transform = `translate(${link.offsetLeft}px, -50%)`;
+    el.style.opacity = "1";
+  };
+  const hover = () => document.querySelector<HTMLElement>("[data-nav-hover]");
 
-    const show = (link: HTMLAnchorElement) => {
-      hov.style.transform = `translate(${link.offsetLeft}px, -50%)`;
-      hov.style.opacity = "1";
-    };
-    const clear = () => {
-      hov.style.opacity = "0";
-    };
+  const show = (event: Event) => {
+    const link = linkOf(event);
+    const hov = hover();
+    if (link && hov) place(hov, link);
+  };
+  const clear = (event: Event) => {
+    const hov = hover();
+    if (linkOf(event) && hov) hov.style.opacity = "0";
+  };
+  document.addEventListener("mouseover", show);
+  document.addEventListener("focusin", show);
+  document.addEventListener("mouseout", clear);
+  document.addEventListener("focusout", clear);
 
+  document.addEventListener("astro:after-swap", () => {
+    const blob = document.querySelector<HTMLElement>("[data-nav-blob]");
+    if (!blob) return;
+    void blob.offsetWidth;
+
+    const path = window.location.pathname.replace(/\/$/, "") || "/";
+    let active: HTMLElement | null = null;
     document
-      .querySelectorAll<HTMLAnchorElement>("[data-nav-link]")
+      .querySelectorAll<HTMLElement>("[data-nav-link]")
       .forEach((link) => {
-        link.addEventListener("mouseenter", () => show(link));
-        link.addEventListener("focus", () => show(link));
-        link.addEventListener("mouseleave", clear);
-        link.addEventListener("blur", clear);
+        const href = link.getAttribute("href") ?? "";
+        const on =
+          path === href || (href !== "/" && path.startsWith(`${href}/`));
+        if (on) {
+          active = link;
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
       });
+    if (active) place(blob, active);
+    else blob.style.opacity = "0";
   });
 </script>
