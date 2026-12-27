@@ -27,18 +27,16 @@ export const SOCIALS = [
 export const EXPERIENCE = [
   {
     company: "ayritech",
-    role: "full stack engineer",
+    role: "full-stack engineer",
     place: "mumbai",
-    stamp: "2025",
-    period: "jul–oct",
+    period: "jul – oct 2025",
     note: "built an in-house web builder platform and the company site. owned features end to end, planning through to the bugs that showed up after"
   },
   {
     company: "dreamskrin",
     role: "frontend engineer",
     place: "remote",
-    stamp: "2024–25",
-    period: "oct–sep",
+    period: "oct 2024 – sep 2025",
     note: "responsive interfaces for bootcamp campaigns and in-house production sites. also designed and published the linkedin creatives on the side"
   },
 ] as const;

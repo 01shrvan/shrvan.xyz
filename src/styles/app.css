@@ -234,9 +234,6 @@
         text-decoration-color: var(--color-filament);
     }
 
-    .entry-list {
-        border-top: 1px solid var(--color-rule);
-    }
     .entry-row {
         border-bottom: 1px solid var(--color-rule);
         transition: border-color 200ms var(--ease-out-quint);

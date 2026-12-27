@@ -19,7 +19,8 @@ const writings = (await getCollection("writings"))
     .filter((p) => !p.data.draft)
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-const workItems = works.slice(0, 5);
+const LEAD = "blast-radius";
+const workItems = works.filter((w) => w.id !== LEAD).slice(0, 5);
 const noteItems = writings.slice(0, 3);
 
 const hasDetail = (w: (typeof works)[number]) =>
@@ -51,6 +52,7 @@ const splitTitle = (title: string) => {
 const blurbs: Record<string, string> = {
     weft: "an http/2 server in rust. zero deps, 146/146 on h2spec.",
     parchi: "medical records organiser for the paper folder. waitlist only.",
+    queuejump: "holds one server reply back to catch late-reply bugs.",
     whirligig: "a replay gate that makes dependency upgrades prove themselves.",
     "blast-radius": "famous internet outages rebuilt as machines you can replay.",
     sift: "a resume parser with no model call. it lists what it missed.",
@@ -75,32 +77,26 @@ const githubPath =
 const xPath = (si as Record<string, { path?: string }>).siX?.path ?? "";
 
 const socials = [
+    { label: "github", href: SOCIALS[0].href, path: githubPath },
+    { label: "linkedin", href: SOCIALS[1].href, path: LINKEDIN_PATH },
+    { label: "x", href: SOCIALS[2].href, path: xPath },
+];
+
+const shipping = [
     {
-        label: "github",
-        href: SOCIALS[0].href,
-        path: githubPath,
-        name: "GitHub",
-        handle: "@01shrvan",
-        bio: "code, experiments and things i broke while learning",
-        meta: "public repos · 8 projects",
+        id: "parchi",
+        text: "a medical records organiser for indian families.",
+        hover: "in build rn, waitlist is open.",
     },
     {
-        label: "linkedin",
-        href: SOCIALS[1].href,
-        path: LINKEDIN_PATH,
-        name: "Shrvan Benke",
-        handle: "full-stack engineer",
-        bio: "mumbai based. next.js, typescript and interfaces that feel obvious",
-        meta: "open to work",
+        id: "weft",
+        text: "an http/2 server in rust, from raw tcp sockets.",
+        hover: "146/146 on h2spec, zero deps.",
     },
     {
-        label: "x",
-        href: SOCIALS[2].href,
-        path: xPath,
-        name: "X",
-        handle: "@01shrvan",
-        bio: "short notes on shipping and breaking things",
-        meta: "follow along",
+        id: "queuejump",
+        text: "catches the bugs that show up when a reply comes late.",
+        hover: "found 20 of 20 planted bugs.",
     },
 ];
 ---
@@ -132,12 +128,7 @@ const socials = [
                 </h1>
 
                 <p class="mt-3">
-                    <span
-                        class="role-fade text-step--1 text-ink-soft"
-                        data-rotator
-                    >
-                        full-stack engineer
-                    </span>
+                    <span class="role-fade text-step--1 text-ink-soft" data-rotator><span data-rotator-text>full-stack engineer</span></span>
                 </p>
 
                 <p class="mt-5 max-w-measure leading-relaxed">
@@ -146,81 +137,29 @@ const socials = [
                     the empty states, the copy on the button. honestly i'm just
                     curious about how everything actually works.
                 </p>
-                <p class="mt-4 max-w-measure leading-relaxed">
-                    currently building{" "}
-                    <a
-                        class="bio-link"
-                        href="/works/parchi"
-                        data-swaplink="parchi"
-                    >
-                        <span>parchi</span>
-                        <span class="bio-underline" />
-                    </a>{", "}
-                    <span class="swap-wrap">
-                        <span
-                            data-swap="parchi"
-                            data-hover="a medical records organiser for indian families."
-                        >
-                            in build rn.
-                        </span>
-                    </span>{" "}
-                    before that, ayritech and dreamskrin.
-                </p>
                 <p class="mt-4 max-w-measure leading-relaxed text-ink-soft">
-                    btw i love shipping:
+                    some things i've been building:
                 </p>
                 <ul
                     class="mt-2 max-w-measure list-disc space-y-1 pl-5 leading-relaxed text-ink-soft marker:text-ink-dim"
                 >
-                    <li>
-                        <a
-                            class="bio-link"
-                            href="/works/weft"
-                            data-swaplink="weft"
-                        >
-                            <span>weft</span>
-                            <span class="bio-underline" />
-                        </a>
-                        {": "}
-                        <span class="swap-wrap">
-                            <span
-                                data-swap="weft"
-                                data-hover="146/146 on h2spec, still slower than node."
+                    {shipping.map(({ id, text, hover }) => (
+                        <li>
+                            <a
+                                class="bio-link"
+                                href={`/works/${id}`}
+                                data-swaplink={id}
                             >
-                                from raw tcp sockets, zero deps.
-                            </span>
-                        </span>
-                    </li>
-                    <li>
-                        <a
-                            class="bio-link"
-                            href="/works/packdaddy"
-                            data-swaplink="packdaddy"
-                        >
-                            <span>packdaddy</span>
-                            <span class="bio-underline" />
-                        </a>
-                        {": "}
-                        <span class="swap-wrap">
-                            <span
-                                data-swap="packdaddy"
-                                data-hover="unused, outdated, vulnerable and heavy, in one command."
-                            >
-                                finds unused, outdated and heavy packages in one
-                                command.
-                            </span>
-                        </span>
-                    </li>
+                                <span>{id}</span>
+                                <span class="bio-underline" />
+                            </a>{": "}
+                            <span data-swap={id} data-hover={hover}>{text}</span>
+                        </li>
+                    ))}
                 </ul>
                 <p class="mt-4 max-w-measure leading-relaxed text-ink-soft">
-                    outside code, i think a lot about typography, motion and why
-                    most interfaces feel unfinished. i care more about the empty
-                    states than the happy path. say hello by{" "}
-                    <a class="bio-link" href={`mailto:${SITE.email}`}>
-                        <span>mail</span>
-                        <span class="bio-underline" />
-                    </a>
-                    . open to freelance, contract and full-time work.
+                    before this, ayritech and dreamskrin. open to freelance,
+                    contract and <span class="whitespace-nowrap">full-time</span> work.
                 </p>
 
                 <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
@@ -289,13 +228,13 @@ const socials = [
                             data-copy={SITE.email}
                             class="data h-7 border border-rule-strong px-2.5 lowercase text-ink-soft transition-all duration-200 hover:border-filament hover:text-filament active:scale-95"
                         >
-                            <span data-copy-label>copy</span>
+                            <span data-copy-label aria-live="polite">copy</span>
                         </button>
                     </div>
                 </div>
             </header>
 
-            <section class="mt-16" aria-labelledby="work-title">
+            <section class="mt-12" aria-labelledby="work-title">
                 <div class="flex items-center gap-3">
                     <h2 id="work-title" class="shrink-0 font-medium">
                         selected work
@@ -311,15 +250,24 @@ const socials = [
                         class="-translate-y-1"
                     />
                     <span class="anim-rule h-px flex-1 bg-rule"></span>
-                    <a
-                        href="/works"
-                        class="shrink-0 text-step--1 text-ink-soft transition-colors duration-200 hover:text-filament active:scale-95"
-                    >
-                        all
-                    </a>
                 </div>
 
-                <div class="entry-list mt-4">
+                <a href={`/works/${LEAD}`} class="lead-work group mt-6 block">
+                    <span class="lead-machine" aria-hidden="true"></span>
+                    <span class="mt-3 flex items-baseline justify-between gap-4">
+                        <span class="font-medium transition-colors duration-200 group-hover:text-filament">
+                            blast radius
+                        </span>
+                        <span class="data shrink-0 text-ink-soft">oct 2026</span>
+                    </span>
+                    <span class="mt-1 block max-w-measure text-step--1 leading-relaxed text-ink-soft">
+                        famous internet outages rebuilt as machines you can
+                        replay. this one is cloudflare, july 2019, when one bad
+                        rule reached every server in about 2 seconds.
+                    </span>
+                </a>
+
+                <div class="entry-list mt-6">
                     {workItems.map((w, i) => {
                         const internal = hasDetail(w);
                         return (
@@ -358,12 +306,6 @@ const socials = [
                         class="translate-y-0.5"
                     />
                     <span class="anim-rule h-px flex-1 bg-rule"></span>
-                    <a
-                        href="/writings"
-                        class="shrink-0 text-step--1 text-ink-soft transition-colors duration-200 hover:text-filament active:scale-95"
-                    >
-                        all
-                    </a>
                 </div>
 
                 <div class="entry-list mt-4">
@@ -430,7 +372,7 @@ const socials = [
                                     </p>
                                 </div>
                                 <span class="data shrink-0 pt-1 text-ink-soft">
-                                    {job.period} · {job.stamp}
+                                    {job.period}
                                 </span>
                             </div>
                         </div>
@@ -546,8 +488,17 @@ const socials = [
         line-height: 0;
         pointer-events: none;
     }
-    .swap-wrap {
-        display: inline;
+    .lead-machine {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1064 / 617;
+        background: var(--color-ink);
+        -webkit-mask: url("/works/blast-radius-line.webp") center / contain no-repeat;
+        mask: url("/works/blast-radius-line.webp") center / contain no-repeat;
+        transition: transform 700ms var(--ease-out-quint);
+    }
+    .lead-work:hover .lead-machine {
+        transform: translateY(-4px);
     }
     [data-swap] {
         transition:
@@ -565,10 +516,20 @@ const socials = [
         border-radius: 0.35rem;
         border: 1px solid color-mix(in oklch, var(--color-ink) 9%, transparent);
         background: color-mix(in oklch, var(--color-ink) 4%, transparent);
-        transition: opacity 500ms ease;
+        overflow: hidden;
+        white-space: nowrap;
+        vertical-align: bottom;
+        transition: width 420ms var(--ease-out-quint);
     }
-    .role-fade.is-swapping {
+    [data-rotator-text] {
+        display: inline-block;
+        transition:
+            opacity 240ms ease,
+            transform 420ms var(--ease-out-quint);
+    }
+    .is-swapping [data-rotator-text] {
         opacity: 0;
+        transform: translateY(0.35em);
     }
     .view-all {
         display: block;
@@ -626,7 +587,7 @@ const socials = [
                     `[data-swap="${key}"]`,
                 );
                 if (!target) return;
-                const para = target.closest("p");
+                const para = target.closest<HTMLElement>("p, li");
                 const dflt = target.textContent ?? "";
                 const hov = target.getAttribute("data-hover") ?? dflt;
                 let timer = 0;
@@ -657,22 +618,29 @@ const socials = [
                     );
                 };
 
-                link.addEventListener("mouseenter", () => {
+                const enter = () => {
                     window.clearTimeout(restore);
                     if (para) para.style.minHeight = `${para.offsetHeight}px`;
                     write(hov, true);
-                });
-                link.addEventListener("mouseleave", () => {
+                };
+                const leave = () => {
                     write(dflt, false);
                     window.clearTimeout(restore);
                     restore = window.setTimeout(() => {
                         if (para) para.style.minHeight = "";
                     }, 240);
+                };
+                link.addEventListener("mouseenter", enter);
+                link.addEventListener("mouseleave", leave);
+                link.addEventListener("focus", () => {
+                    if (link.matches(":focus-visible")) enter();
                 });
+                link.addEventListener("blur", leave);
             });
 
         const rotator = document.querySelector<HTMLElement>("[data-rotator]");
-        if (rotator && !reduceMotion) {
+        const role = rotator?.querySelector<HTMLElement>("[data-rotator-text]");
+        if (rotator && role && !reduceMotion) {
             const words = [
                 "full-stack engineer",
                 "frontend heavy",
@@ -680,15 +648,29 @@ const socials = [
                 "rust on weekends",
                 "open to work",
             ];
+            const box = getComputedStyle(rotator);
+            const edges =
+                parseFloat(box.paddingLeft) +
+                parseFloat(box.paddingRight) +
+                parseFloat(box.borderLeftWidth) +
+                parseFloat(box.borderRightWidth);
+            rotator.addEventListener("transitionend", (event) => {
+                if (event.target === rotator) rotator.style.width = "";
+            });
             let wi = 0;
             window.clearInterval(rotation);
             rotation = window.setInterval(() => {
+                rotator.style.width = `${rotator.offsetWidth}px`;
                 rotator.classList.add("is-swapping");
                 setTimeout(() => {
                     wi = (wi + 1) % words.length;
-                    rotator.textContent = words[wi];
-                    rotator.classList.remove("is-swapping");
-                }, 500);
+                    role.textContent = words[wi];
+                    rotator.style.width = `${Math.ceil(role.getBoundingClientRect().width + edges)}px`;
+                    setTimeout(
+                        () => rotator.classList.remove("is-swapping"),
+                        220,
+                    );
+                }, 260);
             }, 3400);
         }
     });
