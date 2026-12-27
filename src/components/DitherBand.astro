@@ -1,0 +1,96 @@
+<div class="dither-band absolute inset-0" data-dither-band></div>
+
+<style>
+    .dither-band {
+        opacity: 0;
+        transition: opacity 900ms var(--ease-out-quint);
+    }
+    .dither-band[data-ready] {
+        opacity: 1;
+    }
+</style>
+
+<script>
+    import {
+        ShaderMount,
+        ditheringFragmentShader,
+        getShaderColorFromString,
+        defaultPatternSizing,
+        DitheringShapes,
+        DitheringTypes,
+        ShaderFitOptions,
+    } from "@paper-design/shaders";
+
+    const probe = document.createElement("canvas");
+    probe.width = 1;
+    probe.height = 1;
+    const ctx = probe.getContext("2d", { willReadFrequently: true });
+
+    const frontColor = () => {
+        const raw = getComputedStyle(document.documentElement)
+            .getPropertyValue("--color-filament")
+            .trim();
+        if (!ctx || !raw) return null;
+        ctx.fillStyle = raw;
+        ctx.fillRect(0, 0, 1, 1);
+        const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+        return getShaderColorFromString(`rgb(${r},${g},${b})`);
+    };
+
+    let stop = () => {};
+    document.addEventListener("astro:before-swap", () => stop());
+
+    document.addEventListener("astro:page-load", () => {
+        const band = document.querySelector<HTMLElement>("[data-dither-band]");
+        const front = frontColor();
+        if (!band || !front) return;
+
+        const still = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        let shader: ShaderMount;
+        try {
+            shader = new ShaderMount(
+                band,
+                ditheringFragmentShader,
+                {
+                    u_colorBack: getShaderColorFromString("#00000000"),
+                    u_colorFront: front,
+                    u_shape: DitheringShapes.wave,
+                    u_type: DitheringTypes["8x8"],
+                    u_pxSize: 1.15,
+                    u_fit: ShaderFitOptions.cover,
+                    u_scale: 0.6,
+                    u_rotation: defaultPatternSizing.rotation,
+                    u_offsetX: -0.67,
+                    u_offsetY: -0.15,
+                    u_originX: defaultPatternSizing.originX,
+                    u_originY: defaultPatternSizing.originY,
+                    u_worldWidth: defaultPatternSizing.worldWidth,
+                    u_worldHeight: defaultPatternSizing.worldHeight,
+                },
+                undefined,
+                still ? 0 : 0.1,
+            );
+        } catch {
+            return;
+        }
+        requestAnimationFrame(() => band.setAttribute("data-ready", ""));
+
+        const observer = new MutationObserver(() => {
+            const next = frontColor();
+            if (next) shader.setUniforms({ u_colorFront: next });
+        });
+        observer.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ["class"],
+        });
+
+        stop = () => {
+            observer.disconnect();
+            shader.dispose();
+            stop = () => {};
+        };
+    });
+</script>

@@ -9,7 +9,7 @@ import Sticker from "@/components/Sticker.astro";
 import { SITE, SOCIALS, EXPERIENCE } from "@/lib/site";
 import { projectGlyph } from "@/lib/projectIcons";
 import SiteFooter from "@/components/SiteFooter.astro";
-import DitherBand from "@/components/DitherBand";
+import DitherBand from "@/components/DitherBand.astro";
 
 const works = (await getCollection("works")).sort(
     (a, b) => a.data.order - b.data.order,
@@ -110,7 +110,7 @@ const socials = [
 
     <div class="hero-band">
         <div class="hero-dither" aria-hidden="true">
-            <DitherBand client:visible />
+            <DitherBand />
         </div>
     </div>
 
