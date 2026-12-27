@@ -1,52 +1,54 @@
 ---
 const quotes = [
     {
-        text: "romanticize your life. delulu is the solulu until the plan works.",
-        attr: "~the internet",
+        text: "talk is cheap. show me the code.",
+        attr: "linus torvalds, 2000",
+        href: "https://lkml.org/lkml/2000/8/25/132",
     },
     {
-        text: "nobody cares about your excuses. lock in or get left behind.",
-        attr: "~the internet",
+        text: "program testing can be a very effective way to show the presence of bugs, but is hopelessly inadequate for showing their absence.",
+        attr: "edsger dijkstra, the humble programmer",
+        href: "https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html",
     },
     {
-        text: "your future self is watching you right now through memories.",
-        attr: "~the internet",
+        text: "what i cannot create, i do not understand.",
+        attr: "richard feynman, on his last blackboard",
+        href: "https://digital.archives.caltech.edu/collections/Images/1.10-29/",
     },
     {
-        text: "do it scared. do it broke. just do it anyway.",
-        attr: "~the internet",
+        text: "beware of bugs in the above code; i have only proved it correct, not tried it.",
+        attr: "donald knuth, 1977",
+        href: "https://www-cs-faculty.stanford.edu/~knuth/faq.html",
     },
     {
-        text: "you are one decision away from a completely different life.",
-        attr: "~the internet",
+        text: "for a successful technology, reality must take precedence over public relations, for nature cannot be fooled.",
+        attr: "richard feynman, on the challenger disaster",
+        href: "https://www.nasa.gov/history/rogersrep/v2appf.htm",
     },
     {
-        text: "the grind is embarrassing until it works. then it is inspiring.",
-        attr: "~the internet",
+        text: "how does a project get to be a year late? ... one day at a time.",
+        attr: "fred brooks, the mythical man-month",
+        href: "https://archive.org/details/MythicalManMonth",
     },
     {
-        text: "touch grass, then go touch the code.",
-        attr: "~the internet",
+        text: "the competent programmer is fully aware of the strictly limited size of his own skull.",
+        attr: "edsger dijkstra, the humble programmer",
+        href: "https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html",
     },
     {
-        text: "lowkey life rewards delusional consistency.",
-        attr: "~the group chat",
+        text: "what hackers and painters have in common is that they're both makers.",
+        attr: "paul graham, hackers and painters",
+        href: "https://paulgraham.com/hp.html",
     },
     {
-        text: "discipline felt boring until the results started showing off.",
-        attr: "~astra",
+        text: "the bearing of a child takes nine months, no matter how many women are assigned.",
+        attr: "fred brooks, the mythical man-month",
+        href: "https://archive.org/details/MythicalManMonth",
     },
     {
-        text: "be so good they cannot ignore those 2am tabs anymore.",
-        attr: "~astra",
-    },
-    {
-        text: "your potential is doing pushups. put it to work.",
-        attr: "~astra",
-    },
-    {
-        text: "ship first. the tutorial era is over, the build era is now.",
-        attr: "~astra",
+        text: "the programmer, like the poet, works only slightly removed from pure thought-stuff.",
+        attr: "fred brooks, the mythical man-month",
+        href: "https://archive.org/details/MythicalManMonth",
     },
 ];
 
@@ -58,14 +60,19 @@ const quote = quotes[0];
     data-quotes={JSON.stringify(quotes)}
 >
     <div class="relative mx-auto w-full max-w-sheet px-gutter pb-28 pt-16">
-        <p class="text-center text-step-1 leading-snug" data-quote-text>
+        <p class="mx-auto max-w-[34rem] text-balance text-center text-step-1 leading-snug" data-quote-text>
             {quote.text}
         </p>
-        <p
-            class="mt-2 text-center text-step--1 italic text-ink-soft underline underline-offset-4"
-            data-quote-attr
-        >
-            {quote.attr}
+        <p class="mt-2 text-center text-step--1 italic">
+            <a
+                href={quote.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-ink-soft underline underline-offset-4 transition-colors duration-200 hover:text-filament"
+                data-quote-attr
+            >
+                {quote.attr}
+            </a>
         </p>
 
         <div class="sign-wrap mt-10 flex flex-col items-center" aria-hidden="true">
@@ -194,7 +201,7 @@ const quote = quotes[0];
         const footer = document.querySelector<HTMLElement>("[data-quotes]");
         if (!footer) return;
 
-        const quotes: { text: string; attr: string }[] = JSON.parse(
+        const quotes: { text: string; attr: string; href: string }[] = JSON.parse(
             footer.dataset.quotes ?? "[]",
         );
         const now = new Date();
@@ -205,9 +212,12 @@ const quote = quotes[0];
         );
         const daily = quotes[dayOfYear % quotes.length];
         const text = footer.querySelector("[data-quote-text]");
-        const attr = footer.querySelector("[data-quote-attr]");
+        const attr = footer.querySelector<HTMLAnchorElement>("[data-quote-attr]");
         if (daily && text) text.textContent = daily.text;
-        if (daily && attr) attr.textContent = daily.attr;
+        if (daily && attr) {
+            attr.textContent = daily.attr;
+            attr.href = daily.href;
+        }
 
         const sign = footer.querySelector(".sign-wrap");
         if (!sign) return;
