@@ -120,7 +120,9 @@ const ogImage = new URL(image, Astro.site);
 
     <div class="paper-field" aria-hidden="true"></div>
     <div class="relative z-10">
+      <Fragment set:html="<!--email_off-->" />
       <slot />
+      <Fragment set:html="<!--/email_off-->" />
     </div>
   </body>
 </html>
