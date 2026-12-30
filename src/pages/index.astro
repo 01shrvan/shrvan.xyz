@@ -19,8 +19,7 @@ const writings = (await getCollection("writings"))
     .filter((p) => !p.data.draft)
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-const LEAD = "blast-radius";
-const workItems = works.filter((w) => w.id !== LEAD).slice(0, 5);
+const workItems = works.slice(0, 6);
 const noteItems = writings.slice(0, 3);
 
 const hasDetail = (w: (typeof works)[number]) =>
@@ -253,22 +252,7 @@ const shipping = [
                     <span class="anim-rule h-px flex-1 bg-rule"></span>
                 </div>
 
-                <a href={`/works/${LEAD}`} class="lead-work group mt-6 block">
-                    <span class="lead-machine" aria-hidden="true"></span>
-                    <span class="mt-3 flex items-baseline justify-between gap-4">
-                        <span class="font-medium transition-colors duration-200 group-hover:text-filament">
-                            blast radius
-                        </span>
-                        <span class="data shrink-0 text-ink-soft">oct 2026</span>
-                    </span>
-                    <span class="mt-1 block max-w-measure text-step--1 leading-relaxed text-ink-soft">
-                        famous internet outages rebuilt as machines you can
-                        replay. this one is cloudflare, july 2019, when one bad
-                        rule reached every server in about 2 seconds.
-                    </span>
-                </a>
-
-                <div class="entry-list mt-6">
+                <div class="entry-list mt-4">
                     {workItems.map((w, i) => {
                         const internal = hasDetail(w);
                         return (
@@ -488,18 +472,6 @@ const shipping = [
         mask-position: left center;
         line-height: 0;
         pointer-events: none;
-    }
-    .lead-machine {
-        display: block;
-        width: 100%;
-        aspect-ratio: 1064 / 617;
-        background: var(--color-ink);
-        -webkit-mask: url("/works/blast-radius-line.webp") center / contain no-repeat;
-        mask: url("/works/blast-radius-line.webp") center / contain no-repeat;
-        transition: transform 700ms var(--ease-out-quint);
-    }
-    .lead-work:hover .lead-machine {
-        transform: translateY(-4px);
     }
     [data-swap] {
         transition:

@@ -6,7 +6,7 @@ href: https://blast-radius-kappa.vercel.app
 repo: https://github.com/01shrvan/blast-radius
 date: 2026-10-25
 featured: true
-order: 3
+order: 1
 stack: [Astro, JavaScript, SVG, Node.js]
 verify:
   - command: "pnpm test"
