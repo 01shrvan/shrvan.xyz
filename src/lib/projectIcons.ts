@@ -1,4 +1,5 @@
 export const PROJECT_GLYPHS: Record<string, string> = {
+  jinx: "stacked-cats",
   weft: "paper-plane",
   parchi: "spiral-notebook",
   whirligig: "spiral",
