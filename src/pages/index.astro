@@ -35,11 +35,6 @@ const noteDate = new Intl.DateTimeFormat("en-US", {
 const stampMonth = (d: Date) => monthYear.format(d).toLowerCase();
 const stampNote = (d: Date) => noteDate.format(d).toLowerCase();
 
-const splitTitle = (title: string) => {
-    const [main, ...rest] = title.split("|");
-    return { main: main.trim(), sub: rest.join("|").trim() };
-};
-
 const blurbs: Record<string, string> = {
     jinx: "type an idea and see who already built it.",
     weft: "an HTTP/2 server in rust with zero dependencies.",
@@ -291,19 +286,15 @@ const shipping = [
                 </div>
 
                 <div class="entry-list mt-4">
-                    {noteItems.map((post, i) => {
-                        const title = splitTitle(post.data.title);
-                        return (
-                            <EntryRow
-                                title={title.main}
-                                href={`/writings/${post.id}`}
-                                stamp={stampNote(post.data.date)}
-                                description={title.sub || post.data.tldr}
-                                index={i}
-                                glyph={writeGlyphs[i % writeGlyphs.length]}
-                            />
-                        );
-                    })}
+                    {noteItems.map((post, i) => (
+                        <EntryRow
+                            title={post.data.title}
+                            href={`/writings/${post.id}`}
+                            stamp={stampNote(post.data.date)}
+                            index={i}
+                            glyph={writeGlyphs[i % writeGlyphs.length]}
+                        />
+                    ))}
                 </div>
 
                 <a href="/writings" class="view-all">

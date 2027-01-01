@@ -24,6 +24,8 @@ const {
   index = 0,
   glyph = "asterisk",
 } = Astro.props;
+
+const titleOnly = !description && stack.length === 0;
 ---
 
 <a
@@ -35,7 +37,7 @@ const {
 >
   <span class="pointer-events-none absolute inset-0 bg-surface opacity-0 transition-opacity duration-200 group-hover:opacity-100" aria-hidden="true"></span>
 
-  <div class="relative flex items-start gap-3 sm:gap-4">
+  <div class:list={["relative flex gap-3 sm:gap-4", titleOnly ? "items-center" : "items-start"]}>
     <span class="tile-48" aria-hidden="true">
       <Sticker id={glyph} size={30} />
     </span>
@@ -82,7 +84,7 @@ const {
 
     {
       stamp && (
-        <span class="data shrink-0 pt-1 text-ink-soft">
+        <span class:list={["data shrink-0 text-ink-soft", !titleOnly && "pt-1"]}>
           {stamp}
         </span>
       )

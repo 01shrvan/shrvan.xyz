@@ -39,7 +39,6 @@ const glyphs = ["speech-bubble", "open-book", "yellow-pencil", "lightning-bolt",
               title={post.data.title}
               href={`/writings/${post.id}`}
               stamp={stamp(post.data.date)}
-              description={post.data.tldr}
               index={i}
               glyph={glyphs[i % glyphs.length]}
             />
