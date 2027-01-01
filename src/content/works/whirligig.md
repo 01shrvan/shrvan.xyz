@@ -1,6 +1,6 @@
 ---
 title: whirligig
-description: "a replay gate for dependency upgrades in next.js apps. record known-good http behavior, replay it against the upgraded checkout, and get a field-level report when a response changes."
+description: "checks if your next.js app still responds the same after an upgrade. it records the responses before, sends the same requests after and tells you which field changed."
 role: built the replay gate
 href: https://github.com/01shrvan/whirligig
 writeup: /writings/a-dependency-bump-should-prove-itself

@@ -1,6 +1,6 @@
 ---
 title: blast radius
-description: "famous internet outages rebuilt as small machines you can run. each one is replayed from the company's own postmortem, then you change one decision and run it again."
+description: "famous internet outages rebuilt as small machines you can run. each one follows the company's own postmortem, and you can change one decision and run it again."
 role: built the replay engine
 href: https://blast-radius-kappa.vercel.app
 repo: https://github.com/01shrvan/blast-radius

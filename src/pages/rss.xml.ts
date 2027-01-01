@@ -33,7 +33,7 @@ export const GET: APIRoute = async ({ site }) => {
   <channel>
     <title>${escape(SITE.name.toLowerCase())}</title>
     <link>${base}</link>
-    <description>notes and devlogs on things i learn and break</description>
+    <description>notes on things i built and what broke</description>
     <language>en</language>
     <atom:link href="${base}/rss.xml" rel="self" type="application/rss+xml" />
 ${items}

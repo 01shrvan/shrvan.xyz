@@ -1,6 +1,6 @@
 ---
 title: parchi
-description: "a medical records organiser for the paper folder indian families are already carrying. photograph it once and every report, prescription and bill gets filed, dated and searchable, with the page each value was read from attached to it."
+description: "a medical records organiser for indian families. take a photo of a report, prescription or bill once and find it later by date or search. i'm still building it, so the link is a waitlist for now."
 role: founder · in build
 href: https://parchi.shrvan.xyz
 date: 2026-08-14

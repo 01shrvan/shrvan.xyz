@@ -1,6 +1,6 @@
 ---
 title: sift
-description: "a resume parser over http. send a pdf or a word file and get json back, with no model call. it also tells you which fields it could not find."
+description: "send it a resume as a PDF or word file and get JSON back. there's no model call, and it tells you which fields it couldn't find."
 role: wrote the parser
 href: https://github.com/01shrvan/sift
 date: 2026-09-07

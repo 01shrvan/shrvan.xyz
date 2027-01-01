@@ -1,6 +1,6 @@
 ---
 title: weft
-description: "an http/2 server in rust, written from raw tcp sockets. no h2 crate, no hyper, no hpack library, zero dependencies. passes all 146 cases of h2spec, a conformance suite i had no hand in writing. node's http2 is still 1.8x faster and that number is in the readme."
+description: "an HTTP/2 server in rust, written from raw TCP sockets with zero dependencies. it passes all 146 cases of h2spec. node's http2 is still 1.8x faster."
 role: wrote it from the socket up
 href: https://github.com/01shrvan/weft
 writeup: /writings/146-out-of-146-and-still-broken

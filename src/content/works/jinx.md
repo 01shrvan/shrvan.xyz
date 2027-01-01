@@ -1,6 +1,6 @@
 ---
 title: jinx
-description: "type an idea and see who already built it. it opens every site in a real browser and shows the exact line on their page that proves it."
+description: "type an idea and it finds who already built it. it opens every site in a real browser and shows you the exact line that proves it."
 role: built the whole product
 href: https://jinx.shrvan.xyz
 repo: https://github.com/01shrvan/jinx

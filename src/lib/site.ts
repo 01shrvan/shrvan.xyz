@@ -9,7 +9,7 @@ export const SITE = {
   discordId: "1148276718998671550",
   url: "https://www.shrvan.xyz",
   description:
-    "full-stack engineer from mumbai, mostly living on the frontend. i build products end to end and care a lot about how they feel.",
+    "i'm a full-stack engineer in mumbai. i mostly work on the frontend and i build products end to end.",
 } as const;
 
 export const NAV = [
@@ -30,14 +30,14 @@ export const EXPERIENCE = [
     role: "full-stack engineer",
     place: "mumbai",
     period: "jul – oct 2025",
-    note: "built an in-house web builder platform and the company site. owned features end to end, planning through to the bugs that showed up after"
+    note: "i built their in-house web builder and the company site. i owned features from planning to fixing the bugs that came after"
   },
   {
     company: "dreamskrin",
     role: "frontend engineer",
     place: "remote",
     period: "oct 2024 – sep 2025",
-    note: "responsive interfaces for bootcamp campaigns and in-house production sites. also designed and published the linkedin creatives on the side"
+    note: "i built responsive pages for bootcamp campaigns and in-house production sites. i also designed and published the linkedin creatives"
   },
 ] as const;
 

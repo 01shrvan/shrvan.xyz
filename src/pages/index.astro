@@ -41,16 +41,16 @@ const splitTitle = (title: string) => {
 };
 
 const blurbs: Record<string, string> = {
-    jinx: "type an idea, see who already built it and the line that proves it.",
-    weft: "an http/2 server in rust. zero deps, 146/146 on h2spec.",
-    parchi: "medical records organiser for the paper folder. waitlist only.",
-    queuejump: "holds one server reply back to catch late-reply bugs.",
-    whirligig: "a replay gate that makes dependency upgrades prove themselves.",
-    "blast-radius": "famous internet outages rebuilt as machines you can replay.",
-    sift: "a resume parser with no model call. it lists what it missed.",
-    packdaddy: "find unused, outdated and heavy packages in one command.",
-    bagdaddy: "a freelance tracker built around: track work, get paid.",
-    gitwise: "one place to see what is actually happening across your repos.",
+    jinx: "type an idea and see who already built it.",
+    weft: "an HTTP/2 server in rust with zero dependencies.",
+    parchi: "medical records organiser for indian families. waitlist for now.",
+    queuejump: "finds bugs that only show up when a reply comes late.",
+    whirligig: "checks if your app still responds the same after an upgrade.",
+    "blast-radius": "famous internet outages you can run again and change.",
+    sift: "turns a resume into JSON without calling a model.",
+    packdaddy: "finds unused, outdated and heavy packages in one command.",
+    bagdaddy: "tracks freelance work, client tasks and who has paid.",
+    gitwise: "shows what's happening across all your repos in one place.",
 };
 
 const tags: Record<string, string> = {
@@ -78,17 +78,17 @@ const shipping = [
     {
         id: "parchi",
         text: "a medical records organiser for indian families.",
-        hover: "in build rn, waitlist is open.",
+        hover: "still building it, the waitlist is open.",
     },
     {
         id: "weft",
-        text: "an http/2 server in rust, from raw tcp sockets.",
-        hover: "146/146 on h2spec, zero deps.",
+        text: "an HTTP/2 server in rust, from raw TCP sockets.",
+        hover: "passes 146 of 146 on h2spec.",
     },
     {
         id: "queuejump",
-        text: "catches the bugs that show up when a reply comes late.",
-        hover: "found 20 of 20 planted bugs.",
+        text: "finds bugs that only show up when a reply comes late.",
+        hover: "found 20 of the 20 bugs i planted.",
     },
 ].flatMap((item) => {
     const work = works.find(({ id }) => id === item.id);
@@ -127,13 +127,13 @@ const shipping = [
                 </p>
 
                 <p class="mt-5 max-w-measure leading-relaxed">
-                    i'm a full-stack engineer in mumbai. my daily work is mostly
-                    frontend, but i'm obsessive about the last 10%: the motion,
-                    the empty states, the copy on the button. honestly i'm just
-                    curious about how everything actually works.
+                    i'm a full-stack engineer in mumbai. i mostly work on the
+                    frontend and i spend a lot of time on the small things, like
+                    the motion, the empty states and the text on a button. i also
+                    like finding out how things work underneath.
                 </p>
                 <p class="mt-4 max-w-measure leading-relaxed text-ink-soft">
-                    some things i've been building:
+                    some of my projects:
                 </p>
                 <ul
                     class="mt-2 max-w-measure list-disc space-y-1 pl-5 leading-relaxed text-ink-soft marker:text-ink-dim"
@@ -155,8 +155,8 @@ const shipping = [
                     ))}
                 </ul>
                 <p class="mt-4 max-w-measure leading-relaxed text-ink-soft">
-                    before this, ayritech and dreamskrin. open to freelance,
-                    contract and <span class="whitespace-nowrap">full-time</span> work.
+                    before this i was at ayritech and dreamskrin. i'm open to
+                    freelance, contract and <span class="whitespace-nowrap">full-time</span> work.
                 </p>
 
                 <div class="mt-6 flex flex-wrap items-center justify-between gap-4">

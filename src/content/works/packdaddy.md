@@ -1,6 +1,6 @@
 ---
 title: packdaddy
-description: "CLI that finds unused, outdated, vulnerable, and heavy packages across npm, pnpm, yarn, and bun. published on npm. audit any project in one command."
+description: "a CLI that finds unused, outdated, vulnerable and heavy packages. it works with npm, pnpm, yarn and bun, and it's published on npm."
 role: tooling lead
 href: https://packdaddy.vercel.app/
 repo: https://github.com/01shrvan/packdaddy

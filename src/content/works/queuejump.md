@@ -1,6 +1,6 @@
 ---
 title: queuejump
-description: "finds web app bugs that only show up when a server reply arrives late. it holds one reply back in a real browser and checks if the page went back to old data."
+description: "finds web app bugs that only show up when a server reply comes late. it holds one reply back in a real browser and checks if the page went back to old data."
 role: built the engine, cli and playwright plugin
 href: https://github.com/01shrvan/queuejump
 writeup: /writings/the-old-reply-that-landed-last
