@@ -5,6 +5,10 @@
   "outputDirectory": "dist",
   "installCommand": "npm install",
   "redirects": [
-    { "source": "/works/align-network", "destination": "/works", "permanent": false }
+    { "source": "/works/jinx", "destination": "/writings/it-only-counts-if-the-page-says-it", "permanent": false },
+    { "source": "/works/weft", "destination": "/writings/146-out-of-146-and-still-broken", "permanent": false },
+    { "source": "/works/queuejump", "destination": "/writings/the-old-reply-that-landed-last", "permanent": false },
+    { "source": "/works/whirligig", "destination": "/writings/a-dependency-bump-should-prove-itself", "permanent": false },
+    { "source": "/works/:project(parchi|blast-radius|sift|packdaddy|align-network)", "destination": "/works", "permanent": false }
   ]
 }

@@ -6,15 +6,11 @@ import PageHead from "@/components/PageHead.astro";
 import RuledHeading from "@/components/RuledHeading.astro";
 import EntryRow from "@/components/EntryRow.astro";
 import { projectGlyph } from "@/lib/projectIcons";
+import { workLink } from "@/lib/works";
 
 const works = (await getCollection("works")).sort(
   (a, b) => a.data.order - b.data.order,
 );
-const hasDetail = (w: { body?: string; data: { verify: unknown[]; numbers: unknown[]; counter?: unknown } }) =>
-  Boolean(w.body?.trim()) ||
-  w.data.verify.length > 0 ||
-  w.data.numbers.length > 0 ||
-  Boolean(w.data.counter);
 ---
 
 <Base
@@ -36,11 +32,10 @@ const hasDetail = (w: { body?: string; data: { verify: unknown[]; numbers: unkno
           works.map((entry, i) => (
             <EntryRow
               title={entry.data.title}
-              href={hasDetail(entry) ? `/works/${entry.id}` : entry.data.href}
+              {...workLink(entry)}
               stamp={String(entry.data.date.getFullYear())}
               meta={entry.data.role}
               description={entry.data.description}
-              external={!hasDetail(entry)}
               index={i}
               glyph={projectGlyph(entry.id)}
             />

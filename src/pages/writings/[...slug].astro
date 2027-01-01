@@ -4,6 +4,7 @@ import type { GetStaticPaths } from "astro";
 import Base from "@/layouts/Base.astro";
 import Shell from "@/components/Shell.astro";
 import Sticker from "@/components/Sticker.astro";
+import { projectLinks } from "@/lib/works";
 
 export const getStaticPaths = (async () => {
   const posts = await getCollection("writings");
@@ -14,6 +15,11 @@ export const getStaticPaths = (async () => {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+
+const project = (await getCollection("works")).find(
+  ({ data }) => data.writeup === `/writings/${post.id}`,
+);
+const links = project ? projectLinks(project) : [];
 
 const dateFmt = new Intl.DateTimeFormat("en-US", {
   month: "short",
@@ -47,6 +53,16 @@ const dateFmt = new Intl.DateTimeFormat("en-US", {
         <time datetime={post.data.date.toISOString()}>
           {dateFmt.format(post.data.date)}
         </time>
+        {
+          links.map(({ label, href }) => (
+            <>
+              <span aria-hidden class="text-rule-strong">/</span>
+              <a href={href} target="_blank" rel="noopener noreferrer" class="link">
+                {label} &#8599;
+              </a>
+            </>
+          ))
+        }
       </p>
 
       <aside class="anim-lift mt-9 w-full max-w-measure border p-4 [animation-delay:280ms]">

@@ -8,6 +8,7 @@ import StackList from "@/components/StackList.astro";
 import Sticker from "@/components/Sticker.astro";
 import { SITE, SOCIALS, EXPERIENCE } from "@/lib/site";
 import { projectGlyph } from "@/lib/projectIcons";
+import { workLink } from "@/lib/works";
 import SiteFooter from "@/components/SiteFooter.astro";
 import DitherBand from "@/components/DitherBand.astro";
 
@@ -21,15 +22,6 @@ const writings = (await getCollection("writings"))
 
 const workItems = works.slice(0, 6);
 const noteItems = writings.slice(0, 3);
-
-const hasDetail = (w: (typeof works)[number]) =>
-    Boolean(w.body?.trim()) ||
-    w.data.verify.length > 0 ||
-    w.data.numbers.length > 0 ||
-    Boolean(w.data.counter);
-
-const workHref = (w: (typeof works)[number]) =>
-    hasDetail(w) ? `/works/${w.id}` : w.data.href;
 
 const monthYear = new Intl.DateTimeFormat("en-US", {
     month: "short",
@@ -98,7 +90,10 @@ const shipping = [
         text: "catches the bugs that show up when a reply comes late.",
         hover: "found 20 of 20 planted bugs.",
     },
-];
+].flatMap((item) => {
+    const work = works.find(({ id }) => id === item.id);
+    return work ? [{ ...item, ...workLink(work) }] : [];
+});
 ---
 
 <Base image="/og/home.jpg">
@@ -143,11 +138,13 @@ const shipping = [
                 <ul
                     class="mt-2 max-w-measure list-disc space-y-1 pl-5 leading-relaxed text-ink-soft marker:text-ink-dim"
                 >
-                    {shipping.map(({ id, text, hover }) => (
+                    {shipping.map(({ id, text, hover, href, external }) => (
                         <li>
                             <a
                                 class="bio-link"
-                                href={`/works/${id}`}
+                                href={href}
+                                target={external ? "_blank" : undefined}
+                                rel={external ? "noopener noreferrer" : undefined}
                                 data-swaplink={id}
                             >
                                 <span>{id}</span>
@@ -254,15 +251,15 @@ const shipping = [
 
                 <div class="entry-list mt-4">
                     {workItems.map((w, i) => {
-                        const internal = hasDetail(w);
+                        const { href, external } = workLink(w);
                         return (
                             <EntryRow
                                 title={w.data.title}
-                                href={workHref(w)}
+                                href={href}
                                 stamp={stampMonth(w.data.date)}
                                 meta={tags[w.id]}
                                 description={blurbs[w.id] ?? w.data.description}
-                                external={!internal}
+                                external={external}
                                 index={i}
                                 glyph={projectGlyph(w.id)}
                             />
