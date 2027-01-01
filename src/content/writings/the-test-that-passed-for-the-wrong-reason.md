@@ -1,93 +1,82 @@
 ---
-title: the test that passed for the wrong reason
-tldr: "i wrote six concurrency tests. they all passed. then i deleted the lock they were supposed to be testing and they still passed. here's that, plus the other calls i made building doctask."
+title: my lock tests passed without the lock
+tldr: "i wrote six tests for a lock and all of them passed. then i deleted the lock and they still passed."
 date: 2026-08-14
 ---
 
-i built a thing called doctask for an engineering round. the repo is private but i can talk about what's in it.
+i built doctask for an engineering round. the repo is private but i can talk about what's in it.
 
-it reads a pile of procurement documents. a purchase order, a supplier acknowledgement, an msa, a few amendments. they all describe the same deal and none of them agree. it works out where they disagree and writes that into one table, with a citation to the exact line each claim came from.
+it reads a pile of procurement documents: a purchase order, a supplier acknowledgement, an MSA, a few amendments. they all describe the same deal and none of them agree with each other. doctask works out where they disagree and puts that in one table, and every claim points to the exact line it came from.
 
 ![the doctask pipeline, from watched folder and api through the langgraph stage machine to a human review gate and postgres](/writings/doctask-architecture.png)
 
-fastapi serves the api and the ui. an mcp server exposes the same operations as tools. langgraph runs the stages and checkpoints them so a killed run resumes. postgres holds the register.
+what does what:
 
-anyway. the part i actually want to write about is a test that lied to me.
+- FastAPI: serves the API and the UI
+- MCP server: gives the same operations as tools
+- LangGraph: runs the stages and saves checkpoints, so a run that gets killed can resume
+- Postgres: holds the table, i call it the register
 
-## the lock i could delete
+## the lock
 
-the register is shared state. multiple documents can land at once and each one rewrites part of it. so there's a lock around it, and i wrote six tests for that lock. sixteen threads hammering the same pile, that sort of thing.
+the register is shared. many documents can land at once and each one rewrites some part of it, so there's a lock around it. i wrote six tests for that lock, sixteen threads hitting the same pile and things like that. all six passed.
 
-all six passed.
+then i deleted the lock and ran them again. all six still passed.
 
-then i deleted the lock and ran them again. they still passed.
+## why they passed
 
-six tests, all green, none of them able to detect the absence of the thing they existed to check.
+python switches threads between bytecodes, not in the middle of one. reading a value and then writing it back is more than one bytecode, so another thread can get in between. but that gap is tiny and the scheduler mostly doesn't land in it.
 
-## why they couldn't fail
-
-cpython switches threads between bytecodes, not inside them. a read-then-write is more than one bytecode, so the race window is real, but it's tiny. the scheduler mostly doesn't land in it.
-
-sixteen threads sounds like a lot. it isn't. they spend almost none of their time sitting in that two instruction gap. a test can pass a hundred times in a row and still be measuring nothing but scheduling luck.
+sixteen threads sounds like a lot, but they spend almost no time in that gap. so the tests were passing on luck.
 
 ![sixteen threads racing a read-then-write window, with and without the lock](/writings/doctask-race.png)
 
 ## the fix
 
-the version that counts doesn't add more threads. it holds the read-then-write window open on purpose, so the scheduler has to make the choice that matters.
+adding more threads doesn't help here. the test that works holds the gap between the read and the write open on purpose, so the other threads get in.
 
 ```
 with the lock:     7 passed
 without the lock:  FAILED - assert 16 == 1
 ```
 
-sixteen copies of one document where there should be one. now deleting the lock breaks something.
+that's sixteen copies of one document where there should be one.
 
-i kept the other six. they check that the normal path doesn't deadlock under load, which is worth having. i just stopped calling them concurrency tests.
+i kept the other six because they still check that nothing deadlocks under load. i just don't call them concurrency tests anymore. if you have tests like these, delete the code they're testing and run them once. it takes ten seconds.
 
-if you can't say what change would turn a test red, you don't know what it covers. deleting the code and re-running takes ten seconds.
+## when a document says nothing
 
-## silence
+two documents can agree, they can conflict, or one of them just doesn't mention the thing. "the supplier accepted our liability cap" and "the supplier never mentioned liability" are not the same, and if a tool shows them the same way you'll think that part is covered when it isn't.
 
-comparing two documents has three outcomes, not two. they agree, they conflict, or one of them just doesn't mention it.
+so silence is its own result. no model gets asked about it, the code decides it, and one test puts in a judge that throws an error if it ever gets called. every row also saves what judged it. for silence that field is null, so you can query for it.
 
-"the supplier accepted our liability cap" and "the supplier never mentioned liability" are not the same fact. a tool that reports them the same way is worse than no tool, because it looks like coverage over exactly the gaps that hurt you later.
+the same rule is a check constraint in the database, so even if the app is wrong postgres will refuse the row.
 
-so silence is its own verdict. no model gets consulted for it, it's decided structurally, and a test injects a judge that raises if it ever gets called. every row records what judged it. for silence that field is null, so "no model touched this" is queryable instead of being a claim in a readme.
+## two test piles
 
-the rule is a check constraint in the schema too. if the app is wrong the database still refuses.
+"limitation of liability" and "maximum recoverable amount" are the same clause, so clauses are matched by meaning and not by heading.
 
-## the second pile
+pile A has the usual headings and is full of conflicts. pile B uses none of those headings and mostly agrees. i made pile B because a system that always finds conflicts would look great on pile A.
 
-a clause called "limitation of liability" and one called "maximum recoverable amount" are the same clause, so matching is semantic rather than string equality on headings.
+## new documents
 
-to keep myself honest there are two test piles. pile a has conventional headings and is full of conflicts. pile b uses none of pile a's headings and is mostly agreements.
+new documents land in a watched folder. redoing the whole register every time is fine for seven clause areas and terrible for seven hundred. so only the areas the new document touches are done again, and the rest is carried over and hashed to prove it didn't change.
 
-pile b exists because a system that always finds conflicts looks great on pile a and is useless.
+| What arrived | Areas redone | Judge calls |
+| --- | --- | --- |
+| revised acknowledgement, new payment term | 3 | 3 |
+| the same file again | 0 | 0 |
 
-## updates
+i count the model calls and not the time, since a count is something a test can check.
 
-new documents land in a watched folder. recomputing the whole register every time is fine for seven clause areas and terrible for seven hundred. so each arrival only recomputes what the new document touches. everything else is carried over as the same object and hashed to prove it.
+if a new document goes against something already saved, it gets flagged as a conflict. the old value stays until a person approves the change.
 
-```
-revised acknowledgement, payment term changed  →  3 areas recomputed, 3 judge calls
-the same bytes arriving again                  →  0 areas recomputed, 0 judge calls
-```
+## prompt injection
 
-counting calls beats timing them. "it was fast" is a vibe. "it made zero model calls" is something you can regress against.
+these documents come from the other side of the deal, so some of them could be written to trick the model. the reviewer sees the text exactly as it was written, but what the model reads goes through a wrapper first. one of the tests hides an instruction in the middle of a real clause, because at the end it would be too easy to spot.
 
-if a new document contradicts something already committed it flags the conflict instead of quietly overwriting. the old value stands until a person approves the change.
+the wrapper has a denylist, and you can get past it by rephrasing. it makes the attack harder and the attempt shows up in the logs, but that's all it does.
 
-## the documents are hostile
+## what's missing
 
-these come from counterparties. some of them are adversarial by definition.
-
-the reviewer sees the source exactly as written, because they need to see what the supplier actually said. what a model reads goes through a wrapper. there's a test with an instruction buried inside a real clause rather than sitting at the end where it would be obvious.
-
-the honest part: the denylist loses to paraphrase. it raises the cost and makes the attempt show up in logs, and that's it. claiming more would be the same mistake as collapsing silence into agree.
-
-## limits
-
-the offline judge is a keyword heuristic. it reports itself as `heuristic` so no verdict looks better than it is. it only compares the newest document per side, so merging a po with its amendments is the next thing.
-
-that's all written down in the repo next to the code. a limitation you've stated is a known edge. one you've buried is a bug someone else finds.
+the offline judge is only a keyword check. it labels itself `heuristic` so you know which results came from it. it also compares only the newest document from each side, so merging a PO with its amendments is next.

@@ -1,55 +1,59 @@
 ---
-title: a dependency bump should prove itself | replaying a next.js app with whirligig
-tldr: "a green build only tells me the app compiled. whirligig records responses from a known-good next.js checkout and replays the same requests against the upgrade, with a failing gate when configured behavior changes."
+title: checking a next.js upgrade with whirligig
+tldr: "a green build only tells you the app compiled. whirligig records your app's responses before an upgrade and checks them again after it."
 date: 2026-12-03
 ---
 
-i wanted a dependency upgrade to have to show its work.
+when you upgrade a package, the install finishes, the types pass and the app builds. that's usually all you check before merging. none of it tells you if an endpoint still returns the same thing.
 
-the usual evidence is thin. the install completed, the type checker passed, the app built. that is useful, but it says very little about whether an endpoint still returns the same contract after a package changed underneath it.
-
-so i built whirligig: a small command-line tool that records HTTP behavior from a known-good checkout and replays those requests against the upgraded one.
+so i built whirligig. it's a small CLI that records the HTTP responses of a next.js app before the upgrade, sends the same requests after it, and fails if something changed.
 
 ![flow diagram showing the known-good checkout being recorded, the upgraded checkout replayed, and the comparison producing a CI gate result](/writings/whirligig-replay-flow.svg)
 
-## make the comparison reproducible
+## recording
 
-the tool takes two app checkouts. one is the baseline, the other has the dependency upgrade. each gets installed from its own lockfile. a JSON config lists the important requests: method, path, headers, body, expected status, and any response fields that are part of the contract.
+you need two copies of your app, one before the upgrade and one after, each installed from its own lockfile. then a JSON config with the requests you care about: method, path, headers, body, the status you expect and any response fields that must not change.
 
-record the old behavior:
+first record the old one:
 
 ```sh
 node src/cli.mjs record --target ../my-next-app-before
 ```
 
-then replay it against the upgraded checkout:
+then check the new one against it:
 
 ```sh
 node src/cli.mjs check --target ../my-next-app-after --recording .whirligig/baseline.json
 ```
 
-when given a target, whirligig starts the app with a free local port, waits for its readiness route, runs the requests, and shuts the process tree down. the same scenarios can also run against an already-started server.
+whirligig starts the app on a free port, waits till it's ready, runs the requests and shuts down the whole process tree. if your server is already running you can use that too.
 
-## compare the parts that matter
+## comparing
 
-status is always compared. headers are included only when selected, and JSON object key order does not affect the result. a scenario can assert expected status, headers, and JSON Pointer values on both the baseline and candidate runs.
+the status is always compared. headers are compared only if you pick them, and the order of keys in the JSON doesn't matter. you can also write down the exact status, header or field value you expect, and it's checked on both copies.
 
-if a value changes, the mismatch names the scenario and points to the field. a price changing from `12` to `15` should be a useful failure, not a wall of serialized JSON that someone has to diff by eye.
+if a price goes from `12` to `15`, it tells you which request it was and which field changed, so you don't have to read through a wall of JSON.
 
-volatile values can be omitted with JSON pointers. sensitive response fields can be redacted before the recording is written. request headers and request bodies are not copied into recordings. the recording is written atomically and carries a configuration hash and integrity checksum, so a partial write or changed config is detectable.
+some fields change every time, so you can skip those with a JSON pointer. a JSON pointer is just a path to one field. sensitive fields can be redacted before the recording is saved, and request headers and bodies are never saved at all. the recording also carries a hash of the config and a checksum, so a half-written file or a changed config gets caught.
 
-the command has three outcomes: `0` when configured behavior matches, `1` when it changed, and `2` when setup, configuration, or recording validation failed. that gives CI a real gate instead of a report that looks informative but cannot stop a risky merge.
+## exit codes
 
-## a small fixture that can fail
+| Code | Meaning |
+| --- | --- |
+| 0 | everything matched |
+| 1 | something changed |
+| 2 | the setup, config or recording is broken |
 
-the repo includes a deterministic Next.js App Router fixture with a health endpoint and a catalog response. record it, check it, then change a catalog value and check again. the report identifies the changed JSON field.
+this is what lets CI block the merge.
 
-that little loop matters more than a screenshot of a successful run. it shows that the baseline is read, the candidate is actually queried, and a behavior change reaches the exit code.
+## trying it out
 
-## what this proves
+the repo has a small next.js app with a health endpoint and a catalog. record it, check it, then change one value in the catalog and check again. it should fail and name the field you changed.
 
-only what was configured. if a route is missing from the scenarios, it is not covered. if a response field is ignored or redacted, the comparison deliberately cannot tell you whether it changed. HTTP replay does not prove that a browser renders correctly, a database write had the right side effect, or a user journey still works end to end.
+## what it can't catch
 
-that boundary is the point. a dependency upgrade can pass this gate and still have bugs outside the recorded surface. the result is a repeatable check of specific behavior, not a claim that the whole application is safe.
+it only knows the requests you put in the config. if a route isn't there, it isn't tested. if you skip a field, it can't tell you that field changed.
 
-whirligig is at [github.com/01shrvan/whirligig](https://github.com/01shrvan/whirligig). the README has the full setup, config shape, and Next.js fixture commands.
+it also can't tell you if the page renders properly in a browser, if a database write did the right thing, or if a full user journey still works. so an upgrade can pass this and still have bugs somewhere else.
+
+the code is at [github.com/01shrvan/whirligig](https://github.com/01shrvan/whirligig), and the README has the full setup and config.
