@@ -55,9 +55,9 @@ then i tried it on 10 public sites of open source projects, without knowing if a
 | unsure | 1 |
 | broke, 3 out of 3 times | 2 |
 
-one of the two shows results for the previous search. the other has two filters selected and shows the wrong products. a few of the clean ones cancel the old request, which is the right way to do it.
+one is the [nixos package search](https://github.com/NixOS/nixos-search/issues/1770). search firefox, then ripgrep, and the page can end up listing firefox under the word ripgrep. the other is a [react shopping cart](https://github.com/jeffersonRibeiro/react-shopping-cart/issues/171), where you pick two sizes and get products for one. a few of the clean ones cancel the old request, which is the right way to do it.
 
-i'm not naming the two because the maintainers should hear it first. and i forced the late reply, so i can't say how often a real user sees it.
+i reported both on 2 january and nobody has confirmed them yet. i also forced the late reply, so i can't say how often a real user sees it.
 
 ## it's been done before
 
